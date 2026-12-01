@@ -182,21 +182,6 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 .resume-text i{font-style:normal;font-size:11px;color:#5C5570}
 .resume-go{font-size:14px;color:var(--lav-dark);font-weight:800}
 
-/* ---------- split cards ---------- */
-.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.mini{padding:12px;position:relative;overflow:hidden;min-height:112px;background:var(--paper)}
-.mini.b:hover{background:#FFFDF8}
-.mini-ico{font-size:18px;display:block;margin-bottom:6px}
-.mini b{display:block;font-size:14.5px;letter-spacing:-.02em}
-.mini-sub{display:block;font-size:11px;color:#6E6779;margin-top:3px;line-height:1.35;padding-right:26px}
-.mini-art{position:absolute;right:6px;bottom:6px;opacity:.9}
-.sq{position:absolute;width:14px;height:14px;border:2px solid var(--ink);border-radius:3px}
-.sq.a{right:38px;bottom:22px;background:var(--peach)}
-.sq.b{right:22px;bottom:36px;background:var(--lav)}
-.sq.c{right:8px;bottom:20px;background:var(--coral)}
-.sq.d{right:24px;bottom:8px;background:var(--sky)}
-.star-art{font-size:34px;line-height:1;color:var(--peach);text-shadow:2px 2px 0 var(--ink)}
-
 /* ---------- banners ---------- */
 .banner{display:flex;align-items:center;gap:10px;margin-top:12px;padding:15px 14px;overflow:hidden;position:relative}
 .banner-text{flex:1;min-width:0}
@@ -888,23 +873,6 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       <span class="resume-go">▶</span>
     </button>
 
-    <div class="split">
-      <button class="card mini" id="quickStart">
-        <span class="mini-ico">🎮</span>
-        <b>빠른 시작</b>
-        <span class="mini-sub">난이도만 고르면 바로!</span>
-        <span class="mini-art" aria-hidden="true">
-          <i class="sq a"></i><i class="sq b"></i><i class="sq c"></i><i class="sq d"></i>
-        </span>
-      </button>
-      <button class="card mini" id="noteCard">
-        <span class="mini-ico">📝</span>
-        <b>오답·기록 노트</b>
-        <span class="mini-sub" id="noteSub">클리어 0판 · 최고 --:--</span>
-        <span class="mini-art star-art" aria-hidden="true">★</span>
-      </button>
-    </div>
-
     <button class="card banner classic" id="classicCard">
       <div class="banner-text">
         <span class="banner-kicker">CLASSIC</span>
@@ -954,7 +922,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       <div class="banner-art bag-art" aria-hidden="true">🎒</div>
     </button>
 
-    <p class="home-foot">v1.2 · 캐릭터 리액션 · 8비트 BGM · 체력 휴식실</p>
+    <p class="home-foot">v1.3 · 캐릭터 리액션 · 8비트 BGM · 체력 휴식실</p>
   </section>
 
   <!-- ============ PLAY ============ -->
@@ -2145,14 +2113,6 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     box.className = 'avatar aura-' + state.equipped.aura;
     box.innerHTML = avatarSVG(state.equipped.char, state.equipped.acc);
 
-    var s = state.stats.totals;
-    var overallBest = null;
-    Object.keys(DIFFS).forEach(function (k) {
-      var b = state.stats.perDiff[k].best;
-      if (b !== null && (overallBest === null || b < overallBest)) overallBest = b;
-    });
-    $('#noteSub').textContent = '클리어 ' + s.clears + '판 · 최고 ' + bestText(overallBest);
-
     var chips = '';
     Object.keys(DIFFS).forEach(function (k) {
       chips += '<span class="dchip ' + k + '">' + DIFFS[k].name + ' <i>+' + DIFF_STARS[k] + '★</i></span>';
@@ -3272,9 +3232,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       });
     });
 
-    $('#quickStart').addEventListener('click', openDiffSheet);
     $('#classicCard').addEventListener('click', openDiffSheet);
-    $('#noteCard').addEventListener('click', function () { renderRecords(); showScreen('records'); });
     $('#dailyCard').addEventListener('click', openDaily);
     $('#shopCard').addEventListener('click', function () { renderShop(); showScreen('shop'); });
     $('#invCard').addEventListener('click', function () { renderInv(); showScreen('inv'); });
