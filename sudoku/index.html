@@ -554,9 +554,6 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 }
 .pbadge.hint{background:#FFF3CC}
 .pbadge.star{background:var(--peach-soft)}
-.pbadge.shield{background:#E6EEFF}
-.pbadge.shield.live{background:#CFE0FF}
-.pbadge.shield.off{opacity:.45;text-decoration:line-through}
 .pbadge.none{background:var(--cream-2);color:#7A7385;font-weight:700}
 .pbadges{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 4px}
 
@@ -605,11 +602,6 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 .tool.hint-empty{background:#FFF4F6}
 .tool.hint-empty span{filter:grayscale(.35)}
 
-.cell.shieldflash{animation:shieldFlash .9s ease}
-@keyframes shieldFlash{
-  0%,100%{background:var(--cell-sel)}
-  35%{background:#CFE0FF;box-shadow:inset 0 0 0 3px #5B7BE8}
-}
 .win-bonus{
   margin-top:10px;font-size:11px;font-weight:800;color:var(--lav-dark);
   background:var(--peach-soft);border:2px dashed var(--peach-deep);border-radius:10px;padding:7px 9px;
@@ -698,12 +690,10 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 .stage-char.react-jump{animation:charJump .85s ease}
 .stage-char.react-happy{animation:charHop .55s ease 2}
 .stage-char.react-shake{animation:charShake .45s ease}
-.stage-char.react-shield{animation:charShield .6s ease}
 .stage-char.react-hint{animation:charHop .5s ease}
 @keyframes charJump{0%,100%{transform:translateY(0)}30%{transform:translateY(-14px) rotate(-4deg)}55%{transform:translateY(-4px)}75%{transform:translateY(-9px)}}
 @keyframes charHop{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-6px) scale(1.04)}}
 @keyframes charShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-4px) rotate(-3deg)}50%{transform:translateX(4px) rotate(3deg)}80%{transform:translateX(-2px)}}
-@keyframes charShield{0%,100%{transform:scale(1)}40%{transform:scale(1.1)}}
 
 .stage-side{flex:1;min-width:0}
 .stage-name{
@@ -1017,7 +1007,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       <div class="banner-art bag-art" aria-hidden="true">🎒</div>
     </button>
 
-    <p class="home-foot">v1.5 · 캐릭터 톡톡 대사 · 악세서리 5종 공용 · 상점·가방 같은 순서 · 체력 휴식실</p>
+    <p class="home-foot">v1.6 · 캐릭터 계단(⚡4→12 · 힌트 1→4 · 별 +10~50%) · 악세서리 5종 공용 · 상점·가방 같은 순서 · 체력 휴식실</p>
   </section>
 
   <!-- ============ PLAY ============ -->
@@ -1381,19 +1371,20 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   };
 
   /* Characters: the more expensive, the better the in-game power.
-     v1.5 price ladder — 플레이 보상은 그대로 두고 가격만 올려, 보통 난이도(50★) 기준
-     9~110판을 모아야 하나씩 해금되도록 잡았다. */
+     v1.6 계단 — 모찌 ⚡4·힌트1·보너스 0 / 코코 ⚡6·힌트2·+10% / 비트 ⚡7·힌트2·+20%
+     / 루나 ⚡9·힌트3·+30% / 골드킹 ⚡12·힌트4·+50%. 비쌀수록 체력·힌트·별 보너스가
+     한 단씩 올라, 가격 차이가 플레이에서 그대로 체감되도록 잡았다. */
   var CHARS = {
     cat:      { key: 'cat',      name: '모찌',   desc: '라벤더 고양이 · 기본', price: 0,
-                hints: 1, starBonus: 0,    shield: 0, hp: 4, fur: '#9C8CFF' },
+                hints: 1, starBonus: 0,    hp: 4,  fur: '#9C8CFF' },
     rabbit:   { key: 'rabbit',   name: '코코',   desc: '버터 토끼',           price: 900,
-                hints: 2, starBonus: 0,    shield: 0, hp: 5, fur: '#FFF6E5' },
+                hints: 2, starBonus: 0.10, hp: 6,  fur: '#FFF6E5' },
     robot:    { key: 'robot',    name: '비트',   desc: '구식 로봇',           price: 2200,
-                hints: 2, starBonus: 0.20, shield: 0, hp: 5, fur: '#2D2A32' },
+                hints: 2, starBonus: 0.20, hp: 7,  fur: '#2D2A32' },
     luna:     { key: 'luna',     name: '루나',   desc: '달빛 여우',           price: 3600,
-                hints: 3, starBonus: 0,    shield: 1, hp: 6, fur: '#6B5BB8' },
+                hints: 3, starBonus: 0.30, hp: 9,  fur: '#6B5BB8' },
     goldking: { key: 'goldking', name: '골드킹', desc: '황금 왕 · 만능',      price: 5400,
-                hints: 3, starBonus: 0.35, shield: 1, hp: 7, fur: '#FFD87A' }
+                hints: 4, starBonus: 0.50, hp: 12, fur: '#FFD87A' }
   };
   var ENERGY_REGEN_MS = 10 * 60 * 1000;   /* ⚡ +1 every 10 minutes */
   var ELIXIR_PRICE = 200;
@@ -1491,8 +1482,8 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     var c = charOf(key);
     var out = '<span class="pbadge hint">💡 힌트 ' + c.hints + '</span>';
     if (c.starBonus > 0) out += '<span class="pbadge star">★ +' + Math.round(c.starBonus * 100) + '%</span>';
-    if (c.shield > 0) out += '<span class="pbadge shield">🛡 실드 ' + c.shield + '</span>';
-    if (opts.none && c.hints <= 1 && c.starBonus <= 0 && c.shield <= 0) out += '<span class="pbadge none">특수능력 없음</span>';
+    if (opts.maxHp) out += '<span class="pbadge energy">⚡ 최대 ' + c.hp + '</span>';
+    if (opts.none && c.hints <= 1 && c.starBonus <= 0) out += '<span class="pbadge none">특수능력 없음</span>';
     return out;
   }
   /* v1.5 shop ladder: 꾸미기 아이템(모자 9판 · 선글라스 14판 · 헤드폰 18판 ·
@@ -1650,12 +1641,12 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     if (THEMES[base.equipped.theme] === undefined) base.equipped.theme = 'classic';
     // v1 → v2 migration: old saved games get the character power snapshot filled in.
     if (base.game) {
-      var gch = CHARS[base.equipped.char] || CHARS.cat;
+      var gch = CHARS[base.game.charKey] || CHARS[base.equipped.char] || CHARS.cat;
       if (!base.game.charKey) base.game.charKey = base.equipped.char;
-      if (typeof base.game.hintBase !== 'number') base.game.hintBase = gch.hints;
+      /* 힌트·별 보너스는 캐릭터 상수라, 저장된 판도 새 스펙 값으로 맞춰 둔다. */
+      base.game.hintBase = gch.hints;
+      base.game.starBonus = gch.starBonus;
       if (typeof base.game.hintCharges !== 'number') base.game.hintCharges = 0;
-      if (typeof base.game.shield !== 'number') base.game.shield = gch.shield;
-      if (typeof base.game.starBonus !== 'number') base.game.starBonus = gch.starBonus;
     }
     return base;
   }
@@ -2200,7 +2191,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     }
     if (fx) fx.innerHTML = emoji ? '<span class="fx">' + emoji + '</span>' : '';
     if (host && cls) {
-      host.classList.remove('react-happy', 'react-shake', 'react-jump', 'react-shield', 'react-hint');
+      host.classList.remove('react-happy', 'react-shake', 'react-jump', 'react-hint');
       void host.offsetWidth;
       host.classList.add(cls);
       setTimeout(function () { if (host) host.classList.remove(cls); }, 1100);
@@ -2574,7 +2565,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     var affordable = state.profile.stars >= item.price;
     return '<div class="item shop-item">' + itemPreview(kind, key, charPreview, false) +
       '<div class="item-body"><b>' + item.name + '</b><span>' + item.desc + '</span>' +
-      (kind === 'char' ? '<div class="pbadges">' + powerBadges(key, { none: true }) + '</div>' : '') +
+      (kind === 'char' ? '<div class="pbadges">' + powerBadges(key, { none: true, maxHp: true }) + '</div>' : '') +
       '<div class="price">★ ' + item.price + '</div></div>' +
       '<div class="item-actions">' +
       '<button class="btn small primary' + (affordable ? '' : ' cant') + '" data-shop="' + kind + '" data-key="' + key + '">' +
@@ -2610,7 +2601,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   /* One section order for the shop and the bag, so the two lists can never drift
      apart: 캐릭터 → 악세서리 → 오라 → 보드 테마 → 소모품. */
   var SECTIONS = [
-    { kind: 'char',  title: '캐릭터',    shopNote: '비쌀수록 능력이 좋아요', invNote: '능력은 새로 시작하는 판부터' },
+    { kind: 'char',  title: '캐릭터',    shopNote: '비쌀수록 체력·힌트·별 보너스가 커져요', invNote: '능력은 새로 시작하는 판부터' },
     { kind: 'acc',   title: '악세서리',  shopNote: '다섯 캐릭터 모두 착용 가능', invNote: '어느 캐릭터든 착용 가능' },
     { kind: 'aura',  title: '오라',      shopNote: '', invNote: '' },
     { kind: 'theme', title: '보드 테마', shopNote: '', invNote: '' },
@@ -2891,11 +2882,6 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     if (g.practice) p += '<span class="pbadge practice">🎈 연습 모드 · 보상 없음</span>';
     p += '<span class="pbadge hint">💡 힌트 ' + hintBaseOf(g) + '</span>';
     if (ch.starBonus > 0) p += '<span class="pbadge star">★ +' + Math.round(ch.starBonus * 100) + '%</span>';
-    if (ch.shield > 0) {
-      p += g.shield > 0
-        ? '<span class="pbadge shield live">🛡 실드 ' + g.shield + '</span>'
-        : '<span class="pbadge shield off">🛡 실드 사용</span>';
-    }
     $('#gamePower').innerHTML = p;
   }
 
@@ -2974,20 +2960,9 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     g.notes[i] = [];
     sfxClick();
     /* No verdict: the character never reacts to whether the entry was right.
-       The only exception is the shield power, which is a game rule (it eats one
-       mistake) and is announced as a shield notice on its own. */
+       A wrong entry only bumps the internal mistake counter — nothing is shown. */
     if (v !== g.solution[i]) {
-      if (g.shield > 0) {
-        g.shield--;
-        renderPower();
-        if (cellEls[i]) {
-          cellEls[i].classList.add('shieldflash');
-          setTimeout(function () { if (cellEls[i]) cellEls[i].classList.remove('shieldflash'); }, 900);
-        }
-        toast('🛡 실수 실드 발동! 오답 1회를 막았어요');
-      } else {
-        g.mistakes++;
-      }
+      g.mistakes++;
     } else {
       clearPeerNotes(i, v);
     }
@@ -3482,7 +3457,6 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       hints: 0,
       hintBase: ch.hints,
       hintCharges: 0,
-      shield: ch.shield,
       starBonus: ch.starBonus,
       charKey: charKey,
       elapsed: 0,
@@ -3943,7 +3917,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   /* Small read-only hook for on-device checks (no secrets, local only). */
   window.RetroSudoku = {
     version: 3,
-    appVersion: '1.5',
+    appVersion: '1.6',
     getState: function () { return state; },
     hpOf: hpOf,
     maxHp: maxHp,
