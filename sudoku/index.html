@@ -3096,7 +3096,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   function resumePendingStart() {
     var ps = pendingStart;
     pendingStart = null;
-    if (!ps) { renderRest(); return; }
+    if (!ps) { renderRest(); renderPlay(); showScreen('play'); return; }
     startGame(ps.diff, ps.opts);
   }
 
