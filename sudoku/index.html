@@ -1130,7 +1130,16 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 1900);
+    toastTimer = setTimeout(function () {
+      el.classList.remove('show');
+      setTimeout(function () { if (!el.classList.contains('show')) el.textContent = ''; }, 260);
+    }, 1900);
+  }
+
+  function diffName(g) {
+    if (!g) return '스도쿠';
+    if (g.dailyDate) return '데일리 챌린지';
+    return DIFFS[g.diff] ? DIFFS[g.diff].name : '스도쿠';
   }
 
   /* ---------------- sound ---------------- */
@@ -1311,9 +1320,8 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     var rb = $('#resumeBanner');
     if (state.game) {
       var g = state.game;
-      var nm = g.dailyDate ? '데일리' : DIFFS[g.diff].name;
       var filled = g.board.filter(function (v) { return v > 0; }).length;
-      $('#resumeSub').textContent = nm + ' · ' + formatTime(g.elapsed) + ' · ' + filled + '/81칸';
+      $('#resumeSub').textContent = diffName(g) + ' · ' + formatTime(g.elapsed) + ' · ' + filled + '/81칸';
       rb.classList.remove('hidden');
     } else {
       rb.classList.add('hidden');
@@ -1349,10 +1357,9 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     var resume = $('#playResume');
     if (state.game) {
       var g = state.game;
-      var nm = g.dailyDate ? '데일리 챌린지' : DIFFS[g.diff].name;
       resume.classList.remove('hidden');
       resume.innerHTML = '<span class="resume-ico">⏳</span>' +
-        '<span class="resume-text"><b>이어서 플레이</b><i>' + nm + ' · ' + formatTime(g.elapsed) + '</i></span>' +
+        '<span class="resume-text"><b>이어서 플레이</b><i>' + diffName(g) + ' · ' + formatTime(g.elapsed) + '</i></span>' +
         '<span class="resume-go">▶</span>';
     } else {
       resume.classList.add('hidden');
@@ -1451,7 +1458,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     return '<div class="item">' + preview +
       '<div class="item-body"><b>' + item.name + '</b><span>' + item.desc + '</span>' +
       '<div class="item-actions">' +
-      (owned ? '<span class="price">보유 중</span>' : '<span class="price">★ ' + item.price + '</span>') +
+      (owned ? '<span class="price">보유 중</span>' : '') +
       '</div></div>' +
       '<div class="item-actions">' + action + '</div>' +
       '</div>';
@@ -1572,7 +1579,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   function renderGame() {
     var g = state.game;
     if (!g) return;
-    $('#gameDiff').textContent = g.dailyDate ? '데일리 챌린지' : DIFFS[g.diff].name;
+    $('#gameDiff').textContent = diffName(g);
     $('#gameTimer').textContent = formatTime(g.elapsed);
     paintGrid();
     updateNumpad();
@@ -1788,7 +1795,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   }
 
   function showWinModal(info) {
-    var nm = info.daily ? '데일리 챌린지' : DIFFS[info.diff].name;
+    var nm = info.daily ? '데일리 챌린지' : (DIFFS[info.diff] ? DIFFS[info.diff].name : '스도쿠');
     var html = '<div class="modal-card win">' +
       '<div class="win-emoji">' + (info.stars > 0 ? '🎉' : '✅') + '</div>' +
       '<h2>' + (info.stars > 0 ? '클리어!' : '다시 클리어!') + '</h2>' +
