@@ -806,13 +806,19 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 .hearts i.off{opacity:.2;filter:grayscale(1)}
 .hp-num{font-family:var(--mono);font-size:9.5px;font-weight:800;color:#7A7385;margin-left:4px}
 .rest-sub{display:block;font-size:9.5px;color:#6E6779;font-family:var(--mono)}
-.rest-actions{display:flex;flex-direction:column;gap:5px;align-items:stretch}
-.rest-actions .btn{padding:4px 8px;font-size:10.5px;border-radius:8px}
+.rest-actions{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px;justify-content:flex-end;width:100%;margin-top:2px}
+.rest-actions .btn{padding:6px 10px;font-size:11px;border-radius:9px;flex:0 0 auto}
+.rest-card.locked{background:#FFFDF9}
+.rest-card.locked .rest-body b{color:#6E6779}
+.tag-lock{
+  font-size:8.5px;font-weight:800;background:var(--cream-2);color:#7A7385;
+  border-radius:999px;padding:1px 6px;vertical-align:middle;
+}
 
 /* ---------- sleeping scene (Zzz) ---------- */
 .sleep-scene{position:relative;width:100%;height:100%;display:grid;place-items:center}
 .sleep-scene .bed{position:absolute;left:0;right:0;bottom:2px;width:100%;height:auto;z-index:1}
-.sleep-char{position:absolute;left:11%;bottom:34%;width:40%;z-index:2;transform:rotate(-8deg)}
+.sleep-char{position:absolute;left:11%;bottom:27%;width:40%;z-index:2;transform:rotate(-8deg)}
 .sleep-char .live-avatar{width:100%;height:100%}
 .zzz{position:absolute;right:2%;top:2%;z-index:3;display:flex;flex-direction:column;align-items:flex-start}
 .zzz i{
@@ -948,7 +954,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       <div class="banner-art bag-art" aria-hidden="true">🎒</div>
     </button>
 
-    <p class="home-foot">v1.1 · 자동 저장 · 홈 화면에 추가하면 앱처럼</p>
+    <p class="home-foot">v1.2 · 캐릭터 리액션 · 8비트 BGM · 체력 휴식실</p>
   </section>
 
   <!-- ============ PLAY ============ -->
@@ -1062,7 +1068,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       <div class="stage-char live-avatar char-cat" id="stageChar"></div>
       <div class="stage-side">
         <div class="stage-name" id="stageName">모찌</div>
-        <div class="stage-bubble talk" id="stageBubble">오늘도 한 판 가보자고!</div>
+        <div class="stage-bubble" id="stageBubble">오늘도 한 판 가보자고!</div>
       </div>
       <div class="stage-fx" id="stageFx" aria-hidden="true"></div>
     </div>
@@ -1382,6 +1388,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   var state = null;
   var cellEls = [];
   var stageTimer = null;
+  var stageHoldUntil = 0;
   var pendingStart = null;
   var restTimerId = null;
   var adPurpose = 'hint';
@@ -2021,6 +2028,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       setTimeout(function () { if (host) host.classList.remove(cls); }, 1100);
     }
     clearTimeout(stageTimer);
+    stageHoldUntil = Date.now() + (hold || 2600);
     stageTimer = setTimeout(function () {
       if (bubble) { bubble.textContent = stageIdleLine(); bubble.classList.remove('talk'); }
       if (fx) fx.innerHTML = '';
@@ -2043,7 +2051,10 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       nm.classList.toggle('sleepy', sleepy);
     }
     var bubble = $('#stageBubble');
-    if (bubble && !bubble.classList.contains('talk')) bubble.textContent = stageIdleLine();
+    if (bubble && Date.now() > stageHoldUntil) {
+      bubble.textContent = stageIdleLine();
+      bubble.classList.remove('talk');
+    }
   }
 
   /* Which rows / cols / boxes are completely and correctly filled right now. */
@@ -2414,25 +2425,32 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     var html = '';
     Object.keys(CHARS).forEach(function (k) {
       var c = CHARS[k], hp = hpOf(k), max = maxHp(k), ex = hp <= 0;
+      var owned = !!state.owned[k];
+      var isEq = state.equipped.char === k;
       var hearts = '';
       for (var i = 0; i < max; i++) hearts += '<i class="' + (i < hp ? 'on' : 'off') + '">⚡</i>';
-      var isEq = state.equipped.char === k;
-      html += '<div class="rest-card' + (ex ? ' exhausted' : '') + (isEq ? ' equipped' : '') + '">' +
+      var actions;
+      if (!owned) {
+        actions = '<button class="btn small ghost" data-act="go-shop">🔒 상점</button>';
+      } else {
+        actions = (isEq ? '' : '<button class="btn small ghost" data-act="rest-equip" data-key="' + k + '">장착</button>') +
+          '<button class="btn small primary" data-act="rest-elixir" data-key="' + k + '"' +
+            (elixirCount() > 0 && hp < max ? '' : ' disabled') + '>🧪 엘릭서</button>' +
+          '<button class="btn small ghost" data-act="rest-ad" data-key="' + k + '"' +
+            (hp < max ? '' : ' disabled') + '>📺 광고</button>';
+      }
+      html += '<div class="rest-card' + (ex ? ' exhausted' : '') + (isEq ? ' equipped' : '') + (owned ? '' : ' locked') + '">' +
         '<div class="rest-visual">' +
           (ex ? sleepScene(k) : '<div class="rest-stand">' + liveAvatar(k, isEq ? state.equipped.acc : 'none') + '</div>') +
         '</div>' +
         '<div class="rest-body">' +
-          '<b>' + c.name + (isEq ? ' <span class="tag-eq">장착</span>' : '') + '</b>' +
+          '<b>' + c.name +
+            (isEq ? ' <span class="tag-eq">장착</span>' : '') +
+            (owned ? '' : ' <span class="tag-lock">미보유</span>') + '</b>' +
           '<div class="hearts">' + hearts + '<span class="hp-num">' + hp + '/' + max + '</span></div>' +
-          '<span class="rest-sub">' + restStatus(k) + '</span>' +
+          '<span class="rest-sub">' + (owned ? restStatus(k) : '🔒 상점에서 ★' + c.price + '에 만날 수 있어요') + '</span>' +
         '</div>' +
-        '<div class="rest-actions">' +
-          (isEq ? '' : '<button class="btn small ghost" data-act="rest-equip" data-key="' + k + '">장착</button>') +
-          '<button class="btn small primary" data-act="rest-elixir" data-key="' + k + '"' +
-            (elixirCount() > 0 && hp < max ? '' : ' disabled') + '>🧪</button>' +
-          '<button class="btn small ghost" data-act="rest-ad" data-key="' + k + '"' +
-            (hp < max ? '' : ' disabled') + '>📺</button>' +
-        '</div></div>';
+        '<div class="rest-actions">' + actions + '</div></div>';
     });
     var list = $('#restList');
     if (list) list.innerHTML = html;
@@ -2441,9 +2459,9 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       note.innerHTML = '<span class="rest-note-item">🧪 보유 엘릭서 <b>' + elixirCount() + '개</b></span>' +
         '<span class="rest-note-item">⏱ 10분마다 ⚡+1 자연 회복</span>' +
         '<span class="rest-note-item">새 판 시작 시 ⚡-1 (이어하기는 그대로)</span>';
+      var ec = $('#restNote');
+      ec.classList.toggle('all-rested', Object.keys(CHARS).every(function (k) { return hpOf(k) >= maxHp(k); }));
     }
-    var ec = $('#restNote');
-    if (ec) ec.classList.toggle('all-rested', Object.keys(CHARS).every(function (k) { return hpOf(k) >= maxHp(k); }));
     updateBgmUI();
   }
 
@@ -3047,6 +3065,10 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     var key = state.equipped.char, ch = charOf(key);
     pendingStart = { diff: diffKey, opts: opts || {} };
     var hasElixir = elixirCount() > 0;
+    var alts = Object.keys(CHARS).filter(function (k) {
+      return k !== key && state.owned[k] && hpOf(k) > 0;
+    });
+    var canSwap = alts.length > 0;
     openModal('<div class="modal-card energy-gate">' +
       '<div class="gate-visual">' + sleepScene(key) + '</div>' +
       '<h2>' + ch.name + '가 탈진했어요</h2>' +
@@ -3055,8 +3077,11 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       '<div class="gate-list">' +
       '<button class="gate-opt" data-act="gate-practice"><b>연습 모드로 플레이</b>' +
       '<span>별·경험치 보상 없이 자유롭게</span></button>' +
-      '<button class="gate-opt" data-act="gate-rest"><b>다른 캐릭터로 교체</b>' +
-      '<span>체력이 남은 캐릭터로 정상 보상 플레이</span></button>' +
+      '<button class="gate-opt' + (canSwap ? '' : ' dim') + '" data-act="gate-rest"' + (canSwap ? '' : ' disabled') + '>' +
+      '<b>다른 캐릭터로 교체</b><span>' +
+      (canSwap ? '체력이 남은 ' + alts.map(function (k) { return charOf(k).name; }).join('·') + '(으)로 정상 보상 플레이'
+        : '체력이 남은 보유 캐릭터가 없어요 · 상점에서 만날 수 있어요') +
+      '</span></button>' +
       '<button class="gate-opt' + (hasElixir ? '' : ' dim') + '" data-act="gate-elixir"' + (hasElixir ? '' : ' disabled') + '>' +
       '<b>엘릭서 먹이기</b><span>' +
       (hasElixir ? '보유 ' + elixirCount() + '개 · ⚡+' + ELIXIR_HEAL + ' 즉시 회복' : '엘릭서 없음 · 상점 ★' + ELIXIR_PRICE) +
@@ -3174,8 +3199,8 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   /* ---------------- shop actions ---------------- */
   function equip(kind, key) {
     var item = groupOf(kind)[key];
-    if (!item) return;
-    if (!state.owned[key]) { toast('아직 보유하지 않은 아이템이에요 · 상점에서 구매'); return; }
+    if (!item) return false;
+    if (!state.owned[key]) { toast('아직 보유하지 않은 아이템이에요 · 상점에서 구매'); return false; }
     if (kind === 'char') state.equipped.char = key;
     else if (kind === 'acc') state.equipped.acc = key;
     else if (kind === 'aura') state.equipped.aura = key;
@@ -3186,6 +3211,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     if (kind === 'char' && state.game && !state.game.finished) msg = item.name + ' 장착 · 능력은 새 판부터 적용';
     toast(msg);
     if (kind === 'theme') renderGame();
+    return true;
   }
 
   function handleShopClick(kind, key) {
@@ -3364,9 +3390,9 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     if (act === 'go-shop') { renderShop(); showScreen('shop'); return; }
     if (act === 'go-rest') { renderRest(); showScreen('rest'); return; }
     if (act === 'rest-equip') {
-      equip('char', btn.getAttribute('data-key'));
+      var okEquip = equip('char', btn.getAttribute('data-key'));
       renderRest();
-      if (pendingStart) resumePendingStart();
+      if (okEquip && pendingStart) resumePendingStart();
       return;
     }
     if (act === 'rest-elixir') {
@@ -3487,6 +3513,8 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     syncEnergy: syncEnergy,
     startGame: startGame,
     isBgmPlaying: function () { return !!BGM.on; },
+    bgmStep: function () { return BGM.step; },
+    audioTime: function () { return actx ? Math.round(actx.currentTime * 100) / 100 : -1; },
     stageText: function () { var b = $('#stageBubble'); return b ? b.textContent : ''; },
     showScreen: showScreen
   };
