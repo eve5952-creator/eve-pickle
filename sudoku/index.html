@@ -674,6 +674,174 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   transition:width .1s linear;
 }
 .ad-foot{text-align:center;font-family:var(--mono);font-size:9.5px;color:#948CA0;margin-top:8px}
+
+/* ============================================================
+   v1.2 : live character · 8-bit BGM · stamina / rest room
+   ============================================================ */
+
+/* ---------- live avatar (breathing + blinking) ---------- */
+.live-avatar{position:relative;display:block;width:100%;height:100%}
+.live-avatar svg{
+  position:relative;z-index:2;width:100%;height:100%;display:block;
+  transform-origin:50% 92%;animation:charBreathe 3.6s ease-in-out infinite;
+}
+.live-avatar .lid{
+  position:absolute;top:47%;width:15%;height:10%;
+  border-radius:45%;background:var(--lid,#9C8CFF);
+  transform-origin:50% 0;transform:scaleY(0);
+  animation:charBlink 5.4s infinite;z-index:3;
+}
+.live-avatar .lid.l{left:29%}
+.live-avatar .lid.r{right:28%}
+.live-avatar.char-cat{--lid:#9C8CFF}
+.live-avatar.char-rabbit{--lid:#FFF6E5}
+.live-avatar.char-robot{--lid:#2D2A32}
+.live-avatar.char-luna{--lid:#6B5BB8}
+.live-avatar.char-goldking{--lid:#FFD87A}
+.live-avatar.sleepy .lid{transform:scaleY(1);animation:none}
+.live-avatar.sleepy svg{animation-duration:5.4s}
+@keyframes charBreathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2.5%) scale(1.025)}}
+@keyframes charBlink{0%,88%,100%{transform:scaleY(0)}90%,94%{transform:scaleY(1)}96%{transform:scaleY(0)}}
+
+/* ---------- in-game stage ---------- */
+.game-stage{position:relative;display:flex;align-items:center;gap:9px;min-height:64px;margin:0 0 8px}
+.stage-char{
+  flex:0 0 auto;width:58px;height:58px;
+  border:2px solid var(--ink);border-radius:14px;background:var(--lav-soft);
+  box-shadow:2px 2px 0 var(--ink);overflow:hidden;
+}
+.stage-char.react-jump{animation:charJump .85s ease}
+.stage-char.react-happy{animation:charHop .55s ease 2}
+.stage-char.react-shake{animation:charShake .45s ease}
+.stage-char.react-shield{animation:charShield .6s ease}
+.stage-char.react-hint{animation:charHop .5s ease}
+@keyframes charJump{0%,100%{transform:translateY(0)}30%{transform:translateY(-14px) rotate(-4deg)}55%{transform:translateY(-4px)}75%{transform:translateY(-9px)}}
+@keyframes charHop{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-6px) scale(1.04)}}
+@keyframes charShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-4px) rotate(-3deg)}50%{transform:translateX(4px) rotate(3deg)}80%{transform:translateX(-2px)}}
+@keyframes charShield{0%,100%{transform:scale(1)}40%{transform:scale(1.1)}}
+
+.stage-side{flex:1;min-width:0}
+.stage-name{
+  font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:.1em;
+  color:var(--lav-dark);margin-bottom:3px;
+}
+.stage-name.sleepy{color:#8A8295}
+.stage-bubble{
+  position:relative;display:inline-block;max-width:100%;
+  font-size:11.5px;font-weight:700;line-height:1.35;color:var(--ink);
+  background:#fff;border:2px solid var(--ink);border-radius:12px;
+  padding:6px 10px;box-shadow:2px 2px 0 var(--ink);
+}
+.stage-bubble::before{
+  content:"";position:absolute;left:-7px;top:50%;margin-top:-5px;
+  width:8px;height:8px;background:#fff;
+  border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  transform:rotate(45deg);
+}
+.stage-bubble.pop{animation:bubblePop .28s ease}
+@keyframes bubblePop{0%{transform:scale(.9)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+.stage-fx{position:absolute;left:36px;top:-8px;z-index:4;pointer-events:none}
+.stage-fx .fx{display:block;font-size:19px;animation:fxFloat 1.3s ease-out forwards}
+@keyframes fxFloat{0%{opacity:0;transform:translateY(6px) scale(.6)}25%{opacity:1;transform:translateY(0) scale(1.15)}100%{opacity:0;transform:translateY(-20px) scale(1)}}
+
+/* ---------- BGM button / energy chips ---------- */
+.bgm-btn{
+  font-family:var(--mono);font-size:9px;font-weight:800;letter-spacing:.04em;
+  border:2px solid var(--ink);border-radius:999px;background:var(--cream-2);
+  padding:4px 8px;box-shadow:1px 1px 0 var(--ink);white-space:nowrap;color:#7A7385;
+}
+.bgm-btn.on{background:var(--peach);color:var(--ink)}
+.bgm-btn:active{transform:translate(1px,1px);box-shadow:0 0 0}
+
+.hud-energy{
+  font-family:var(--mono);font-size:10px;font-weight:800;
+  background:#FFF3CC;border:2px solid var(--ink);border-radius:999px;padding:2px 7px;white-space:nowrap;
+}
+.hud-energy.out{background:#FFE3E8;color:#B3243C}
+.pbadge.energy{background:#FFF3CC}
+.pbadge.energy.out{background:#FFE3E8;color:#B3243C}
+.pbadge.practice{background:#E7F1FF;color:var(--lav-dark)}
+
+.play-energy{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:-6px 0 12px}
+.play-energy-char{font-size:11px;font-weight:800;color:var(--lav-dark)}
+.mini-link{
+  font-family:var(--mono);font-size:9.5px;font-weight:800;
+  border:2px solid var(--ink);border-radius:999px;background:var(--paper);
+  padding:2px 8px;box-shadow:1px 1px 0 var(--ink);
+}
+.mini-link:active{transform:translate(1px,1px);box-shadow:0 0 0}
+
+/* ---------- rest banner ---------- */
+.banner.rest{background:linear-gradient(120deg,#FFFFFF 40%,#E8F6FF 100%)}
+.rest-art{font-size:34px;filter:drop-shadow(2px 2px 0 var(--ink))}
+
+/* ---------- rest room ---------- */
+.rest-note-bar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.rest-note-item{
+  font-size:10px;font-weight:700;background:var(--cream-2);
+  border:2px solid var(--ink);border-radius:999px;padding:3px 8px;
+}
+.rest-note-bar.all-rested .rest-note-item:first-child{background:#E6FBF0}
+.rest-list{display:flex;flex-direction:column;gap:10px}
+.rest-card{
+  display:flex;align-items:center;gap:10px;
+  background:var(--paper);border:2px solid var(--ink);border-radius:14px;
+  box-shadow:var(--shadow-sm);padding:9px 10px;
+}
+.rest-card.equipped{border-color:var(--lav);box-shadow:0 0 0 2px var(--lav-soft),2px 2px 0 var(--ink)}
+.rest-card.exhausted{background:#FFF7FB}
+.rest-visual{flex:0 0 auto;width:76px;height:56px;display:grid;place-items:center;overflow:hidden}
+.rest-stand{
+  width:48px;height:48px;border:2px solid var(--ink);border-radius:12px;
+  background:var(--lav-soft);overflow:hidden;
+}
+.rest-body{flex:1;min-width:0}
+.rest-body b{display:block;font-size:13.5px}
+.tag-eq{
+  font-size:8.5px;font-weight:800;background:var(--lav);color:#fff;
+  border-radius:999px;padding:1px 6px;vertical-align:middle;
+}
+.hearts{display:flex;align-items:center;gap:1px;margin:3px 0 2px;flex-wrap:wrap}
+.hearts i{font-style:normal;font-size:11px;line-height:1}
+.hearts i.off{opacity:.2;filter:grayscale(1)}
+.hp-num{font-family:var(--mono);font-size:9.5px;font-weight:800;color:#7A7385;margin-left:4px}
+.rest-sub{display:block;font-size:9.5px;color:#6E6779;font-family:var(--mono)}
+.rest-actions{display:flex;flex-direction:column;gap:5px;align-items:stretch}
+.rest-actions .btn{padding:4px 8px;font-size:10.5px;border-radius:8px}
+
+/* ---------- sleeping scene (Zzz) ---------- */
+.sleep-scene{position:relative;width:100%;height:100%;display:grid;place-items:center}
+.sleep-scene .bed{position:absolute;left:0;right:0;bottom:2px;width:100%;height:auto;z-index:1}
+.sleep-char{position:absolute;left:11%;bottom:34%;width:40%;z-index:2;transform:rotate(-8deg)}
+.sleep-char .live-avatar{width:100%;height:100%}
+.zzz{position:absolute;right:2%;top:2%;z-index:3;display:flex;flex-direction:column;align-items:flex-start}
+.zzz i{
+  font-style:normal;font-weight:900;color:var(--lav-dark);font-size:11px;
+  animation:zzzFloat 2.6s ease-in-out infinite;text-shadow:1px 1px 0 #fff;
+}
+.zzz i:nth-child(2){font-size:9px;margin-left:5px;animation-delay:.45s}
+.zzz i:nth-child(3){font-size:7.5px;margin-left:10px;animation-delay:.9s}
+@keyframes zzzFloat{0%{opacity:0;transform:translateY(4px)}35%{opacity:1}100%{opacity:0;transform:translateY(-9px)}}
+
+/* ---------- energy gate modal ---------- */
+.energy-gate{text-align:center}
+.energy-gate h2{margin-top:4px}
+.gate-visual{width:156px;height:100px;margin:2px auto 6px;position:relative}
+.gate-list{display:flex;flex-direction:column;gap:7px;margin-top:12px;text-align:left}
+.gate-opt{
+  display:block;width:100%;background:var(--paper);
+  border:2px solid var(--ink);border-radius:11px;box-shadow:2px 2px 0 var(--ink);
+  padding:9px 11px;
+}
+.gate-opt b{display:block;font-size:12.5px}
+.gate-opt span{display:block;font-size:10.5px;color:#6E6779;margin-top:1px}
+.gate-opt:active{transform:translate(2px,2px);box-shadow:0 0 0}
+.gate-opt:disabled{opacity:.5;box-shadow:1px 1px 0 var(--ink);cursor:default}
+.practice-note{
+  margin-top:12px;font-size:11px;line-height:1.5;color:#5C5570;
+  background:var(--cream-2);border:2px dashed #C9C2E6;border-radius:10px;padding:8px 10px;
+}
+.elixir-preview{font-size:26px;background:#F3FFF6}
 </style>
 </head>
 <body data-theme="classic">
@@ -685,6 +853,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       <span class="brand-dot"></span>
       <span class="brand-text">RETRO SUDOKU ★</span>
       <span class="brand-pixels" aria-hidden="true"></span>
+      <button class="bgm-btn" id="bgmBtn" aria-pressed="true">🎵 BGM ON</button>
     </div>
 
     <header class="card profile">
@@ -752,6 +921,15 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       <div class="banner-art sun-art" aria-hidden="true">★</div>
     </button>
 
+    <button class="card banner rest" id="restCard">
+      <div class="banner-text">
+        <span class="banner-kicker">REST</span>
+        <h2>🛏️ 캐릭터 휴식실</h2>
+        <p id="restSub">모찌 ⚡4/4 · 🧪 0개</p>
+      </div>
+      <div class="banner-art rest-art" aria-hidden="true">💤</div>
+    </button>
+
     <button class="card banner shop" id="shopCard">
       <div class="banner-text">
         <span class="banner-kicker">SHOP</span>
@@ -777,6 +955,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   <section class="screen hidden" id="screen-play">
     <h2 class="screen-title">플레이</h2>
     <p class="screen-sub">난이도를 고르면 새 퍼즐이 만들어져요.</p>
+    <div class="play-energy" id="playEnergy"></div>
     <div class="diff-list" id="playList"></div>
     <button class="card daily-row" id="playDaily"></button>
     <button class="resume hidden" id="playResume" style="margin-top:12px"></button>
@@ -807,6 +986,9 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       <label class="switch-row">효과음
         <input type="checkbox" id="soundToggle" checked>
       </label>
+      <label class="switch-row">🎵 BGM
+        <input type="checkbox" id="bgmToggle" checked>
+      </label>
       <button class="btn danger small" id="resetBtn">기록 초기화</button>
     </div>
     <p class="home-foot">데이터는 이 기기 브라우저에만 저장돼요 (th.retro.sudoku.v1)</p>
@@ -819,6 +1001,8 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       <span class="chip star" id="shopStars">★ 120</span>
     </div>
     <p class="screen-sub">구매 전용 — 아직 없는 아이템만 보여요. 장착은 🎒 인벤토리에서 해요.</p>
+    <h3 class="sec-title">소모품 <span class="sec-note">여러 개 사서 쌓아둘 수 있어요</span></h3>
+    <div class="items" id="shopItems"></div>
     <h3 class="sec-title">캐릭터 <span class="sec-note">비쌀수록 능력이 좋아요</span></h3>
     <div class="items" id="shopChars"></div>
     <h3 class="sec-title">악세서리</h3>
@@ -846,7 +1030,22 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     <div class="items" id="invAuras"></div>
     <h3 class="sec-title">보드 테마</h3>
     <div class="items" id="invThemes"></div>
+    <h3 class="sec-title">소모품</h3>
+    <div class="items" id="invItems"></div>
     <p class="home-foot">장착 상태는 자동 저장돼요 (th.retro.sudoku.v1)</p>
+  </section>
+
+  <!-- ============ REST ROOM ============ -->
+  <section class="screen hidden" id="screen-rest">
+    <div class="shop-head">
+      <h2 class="screen-title">🛏️ 휴식실</h2>
+      <button class="iconbtn" id="restBack" aria-label="뒤로 가기">←</button>
+    </div>
+    <p class="screen-sub">캐릭터별 체력(⚡)을 확인하고 회복시켜요. 체력이 0이어도 연습 모드로는 언제든 플레이할 수 있어요.</p>
+    <div class="rest-note-bar" id="restNote"></div>
+    <div class="rest-list" id="restList"></div>
+    <button class="btn ghost wide" id="restShop">🛍️ 상점에서 엘릭서 사기</button>
+    <p class="home-foot">⚡는 10분마다 1씩 자연 회복 · 새 판 시작 시 1 소모(이어하기는 그대로)</p>
   </section>
 
   <!-- ============ GAME ============ -->
@@ -858,6 +1057,14 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
         <span id="gameTimer">00:00</span>
       </div>
       <span class="hint-pill" id="gameHintPill">💡 1/1</span>
+    </div>
+    <div class="game-stage" id="gameStage">
+      <div class="stage-char live-avatar char-cat" id="stageChar"></div>
+      <div class="stage-side">
+        <div class="stage-name" id="stageName">모찌</div>
+        <div class="stage-bubble talk" id="stageBubble">오늘도 한 판 가보자고!</div>
+      </div>
+      <div class="stage-fx" id="stageFx" aria-hidden="true"></div>
     </div>
     <div class="game-power" id="gamePower"></div>
     <div class="game-progress"><span id="gameFill"></span></div>
@@ -1127,16 +1334,19 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
      shield = number of wrong entries forgiven per game. */
   var CHARS = {
     cat:      { key: 'cat',      name: '모찌',   desc: '라벤더 고양이 · 기본', price: 0,
-                hints: 1, starBonus: 0,    shield: 0 },
+                hints: 1, starBonus: 0,    shield: 0, hp: 4, fur: '#9C8CFF' },
     rabbit:   { key: 'rabbit',   name: '코코',   desc: '버터 토끼',           price: 150,
-                hints: 2, starBonus: 0,    shield: 0 },
+                hints: 2, starBonus: 0,    shield: 0, hp: 5, fur: '#FFF6E5' },
     robot:    { key: 'robot',    name: '비트',   desc: '구식 로봇',           price: 350,
-                hints: 2, starBonus: 0.20, shield: 0 },
+                hints: 2, starBonus: 0.20, shield: 0, hp: 5, fur: '#2D2A32' },
     luna:     { key: 'luna',     name: '루나',   desc: '달빛 여우',           price: 600,
-                hints: 3, starBonus: 0,    shield: 1 },
+                hints: 3, starBonus: 0,    shield: 1, hp: 6, fur: '#6B5BB8' },
     goldking: { key: 'goldking', name: '골드킹', desc: '황금 왕 · 만능',      price: 900,
-                hints: 3, starBonus: 0.35, shield: 1 }
+                hints: 3, starBonus: 0.35, shield: 1, hp: 7, fur: '#FFD87A' }
   };
+  var ENERGY_REGEN_MS = 10 * 60 * 1000;   /* ⚡ +1 every 10 minutes */
+  var ELIXIR_PRICE = 40;
+  var ELIXIR_HEAL = 2;
   var CHAR_EMOJI = { cat: '🐱', rabbit: '🐰', robot: '🤖', luna: '🦊', goldking: '👑' };
 
   function charOf(key) { return CHARS[key] || CHARS.cat; }
@@ -1171,6 +1381,11 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 
   var state = null;
   var cellEls = [];
+  var stageTimer = null;
+  var pendingStart = null;
+  var restTimerId = null;
+  var adPurpose = 'hint';
+  var adTargetChar = null;
   var timerId = null;
   var pendingWin = null;
   var toastTimer = null;
@@ -1180,9 +1395,15 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   var lastFocusCell = -1;
 
   /* ---------------- storage ---------------- */
+  function freshEnergy() {
+    var now = Date.now(), out = {};
+    Object.keys(CHARS).forEach(function (k) { out[k] = { hp: CHARS[k].hp, last: now }; });
+    return out;
+  }
+
   function defaultState() {
     return {
-      v: 2,
+      v: 3,
       profile: {
         nick: '태훈', level: 1, xp: 0, stars: 120,
         streak: 0, lastClear: null, goal: 3,
@@ -1196,6 +1417,8 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
         classic: true, sakura: false, mint: false, mono: false
       },
       game: null,
+      energy: freshEnergy(),
+      items: { elixir: 0 },
       stats: {
         perDiff: {
           easy: { clears: 0, best: null },
@@ -1208,7 +1431,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
         totals: { clears: 0, secs: 0, mistakes: 0, hints: 0 }
       },
       daily: { date: null, cleared: false },
-      settings: { sound: true, errors: true }
+      settings: { sound: true, errors: true, bgm: true }
     };
   }
 
@@ -1232,6 +1455,37 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     }
     if (inc.daily) Object.assign(base.daily, inc.daily);
     if (inc.settings) Object.assign(base.settings, inc.settings);
+    if (typeof base.settings.bgm !== 'boolean') base.settings.bgm = true;
+    if (typeof base.settings.sound !== 'boolean') base.settings.sound = true;
+    if (typeof base.settings.errors !== 'boolean') base.settings.errors = true;
+    /* v2 → v3: elixir inventory + per-character stamina. Old saves get a full
+       tank for every character, so nothing the player already had is lost. */
+    if (inc.items && typeof inc.items === 'object') {
+      var ex = inc.items.elixir;
+      base.items.elixir = (typeof ex === 'number' && ex >= 0) ? Math.floor(ex) : 0;
+    }
+    if (inc.energy && typeof inc.energy === 'object') {
+      Object.keys(CHARS).forEach(function (k) {
+        var e = inc.energy[k];
+        if (!e || typeof e !== 'object') return;
+        var hp = typeof e.hp === 'number' ? e.hp : CHARS[k].hp;
+        base.energy[k] = {
+          hp: Math.max(0, Math.min(CHARS[k].hp, Math.floor(hp))),
+          last: typeof e.last === 'number' ? e.last : Date.now()
+        };
+      });
+    }
+    if (!base.items || typeof base.items !== 'object') base.items = { elixir: 0 };
+    if (typeof base.items.elixir !== 'number') base.items.elixir = 0;
+    if (!base.energy || typeof base.energy !== 'object') base.energy = freshEnergy();
+    Object.keys(CHARS).forEach(function (k) {
+      var e = base.energy[k];
+      if (!e || typeof e !== 'object') { base.energy[k] = { hp: CHARS[k].hp, last: Date.now() }; return; }
+      if (typeof e.hp !== 'number') e.hp = CHARS[k].hp;
+      e.hp = Math.max(0, Math.min(CHARS[k].hp, Math.floor(e.hp)));
+      if (typeof e.last !== 'number') e.last = Date.now();
+    });
+    base.v = 3;
     if (inc.game && typeof inc.game === 'object' && Array.isArray(inc.game.board) &&
         inc.game.board.length === 81 && !inc.game.finished) {
       base.game = inc.game;
@@ -1243,6 +1497,8 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       if (typeof base.game.mistakes !== 'number') base.game.mistakes = 0;
       if (typeof base.game.hints !== 'number') base.game.hints = 0;
       if (typeof base.game.sel !== 'number') base.game.sel = -1;
+      if (typeof base.game.practice !== 'boolean') base.game.practice = false;
+      if (!Array.isArray(base.game.clears)) base.game.clears = [];
     }
     if (CHARS[base.equipped.char] === undefined) base.equipped.char = 'cat';
     if (ACCS[base.equipped.acc] === undefined) base.equipped.acc = 'none';
@@ -1291,6 +1547,91 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 
   function isDailyCleared() {
     return state.daily.date === dateStamp() && state.daily.cleared;
+  }
+
+  /* ---------------- stamina (soft energy) ---------------- */
+  function maxHp(key) { return charOf(key).hp; }
+
+  function energyEntry(key) {
+    if (!state.energy) state.energy = freshEnergy();
+    var e = state.energy[key];
+    if (!e || typeof e !== 'object') {
+      e = state.energy[key] = { hp: maxHp(key), last: Date.now() };
+    }
+    if (typeof e.hp !== 'number' || e.hp !== e.hp) e.hp = maxHp(key);
+    e.hp = Math.max(0, Math.min(maxHp(key), Math.floor(e.hp)));
+    if (typeof e.last !== 'number') e.last = Date.now();
+    return e;
+  }
+
+  function hpOf(key) { return energyEntry(key).hp; }
+  function isExhausted(key) { return hpOf(key) <= 0; }
+
+  /* Natural recovery: one ⚡ every 10 minutes, per character, offline included. */
+  function syncEnergy() {
+    var now = Date.now(), changed = false;
+    Object.keys(CHARS).forEach(function (k) {
+      var e = energyEntry(k), max = maxHp(k);
+      if (e.hp >= max) {
+        if (e.hp !== max) { e.hp = max; changed = true; }
+        e.last = now;
+        return;
+      }
+      var gained = Math.floor((now - e.last) / ENERGY_REGEN_MS);
+      if (gained > 0) {
+        e.hp = Math.min(max, e.hp + gained);
+        e.last = e.hp >= max ? now : e.last + gained * ENERGY_REGEN_MS;
+        changed = true;
+      }
+    });
+    return changed;
+  }
+
+  function msToNextHp(key) {
+    var e = energyEntry(key);
+    if (e.hp >= maxHp(key)) return 0;
+    return Math.max(0, ENERGY_REGEN_MS - (Date.now() - e.last));
+  }
+
+  function countdownText(ms) {
+    var total = Math.max(0, Math.ceil(ms / 1000));
+    var m = Math.floor(total / 60), s = total % 60;
+    return (m < 10 ? '0' + m : String(m)) + ':' + (s < 10 ? '0' + s : String(s));
+  }
+
+  function spendHp(key) {
+    var e = energyEntry(key), max = maxHp(key);
+    if (e.hp <= 0) return false;
+    var wasFull = e.hp >= max;
+    e.hp--;
+    if (wasFull) e.last = Date.now();
+    return true;
+  }
+
+  function healHp(key, amount) {
+    var e = energyEntry(key), max = maxHp(key);
+    var before = e.hp;
+    e.hp = Math.min(max, e.hp + Math.max(0, amount));
+    if (e.hp >= max) e.last = Date.now();
+    return e.hp - before;
+  }
+
+  function elixirCount() { return Math.max(0, Math.floor(state.items && state.items.elixir || 0)); }
+
+  function feedElixir(key) {
+    if (elixirCount() <= 0) { toast('🧪 엘릭서가 없어요 · 상점에서 구매할 수 있어요'); return false; }
+    if (hpOf(key) >= maxHp(key)) { toast('체력이 이미 가득 차 있어요'); return false; }
+    state.items.elixir = elixirCount() - 1;
+    var healed = healHp(key, ELIXIR_HEAL);
+    save();
+    renderEnergySurfaces();
+    toast('🧪 ' + charOf(key).name + ' 체력 +' + healed + ' (남은 엘릭서 ' + elixirCount() + '개)');
+    return true;
+  }
+
+  function renderEnergySurfaces() {
+    if (!state) return;
+    renderHome(); renderShop(); renderInv(); renderRest(); renderGame();
   }
 
   function bestText(sec) { return (sec === null || sec === undefined) ? '--:--' : formatTime(sec); }
@@ -1348,6 +1689,125 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   /* ONE sound for every number entry — correct and wrong use the very same
      tone, so a mistake is never announced by audio. */
   function sfxClick() { beep(880, 0.055, 'square', 0.045); }
+
+  /* A tiny sparkle that belongs to a cleared line, never to a number entry. */
+  function sfxSparkle() {
+    beep(1046, 0.07, 'square', 0.032);
+    setTimeout(function () { beep(1568, 0.09, 'square', 0.028); }, 70);
+  }
+
+  /* ---------------- BGM: pure Web Audio chiptune loop ---------------- */
+  /* 64 eighth-note steps (A/B section) in C major. 0 = rest. */
+  var BGM_MELODY = [
+    72, 0, 76, 0, 79, 76, 0, 74,
+    74, 0, 77, 0, 81, 79, 0, 0,
+    76, 0, 79, 0, 84, 81, 0, 79,
+    79, 76, 74, 0, 72, 0, 0, 0,
+    84, 0, 83, 0, 81, 79, 0, 76,
+    77, 0, 79, 0, 81, 0, 84, 0,
+    83, 81, 79, 76, 79, 0, 81, 0,
+    79, 77, 76, 74, 72, 0, 0, 0
+  ];
+  var BGM_BASS = [
+    48, 0, 0, 55, 0, 0, 48, 0,
+    41, 0, 0, 48, 0, 0, 41, 0,
+    43, 0, 0, 50, 0, 0, 43, 0,
+    48, 0, 0, 55, 0, 0, 48, 0,
+    45, 0, 0, 52, 0, 0, 45, 0,
+    41, 0, 0, 48, 0, 0, 41, 0,
+    43, 0, 0, 50, 0, 0, 43, 0,
+    48, 0, 0, 55, 0, 0, 48, 55
+  ];
+  var BGM_BPM = 128;
+  var BGM_STEP = 60 / BGM_BPM / 2;
+  var BGM = { on: false, timer: null, step: 0, next: 0, bus: null, want: false };
+
+  function midiFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+
+  function audioCtx() {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended' && actx.resume) actx.resume();
+    return actx;
+  }
+
+  function bgmNote(midi, when, dur, type, vol) {
+    if (!actx || !BGM.bus || !midi) return;
+    try {
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(midiFreq(midi), when);
+      g.gain.setValueAtTime(0.0001, when);
+      g.gain.exponentialRampToValueAtTime(vol, when + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+      o.connect(g); g.connect(BGM.bus);
+      o.start(when); o.stop(when + dur + 0.03);
+    } catch (e) { /* audio unavailable */ }
+  }
+
+  function bgmSchedule(step, when) {
+    var m = BGM_MELODY[step % BGM_MELODY.length];
+    var b = BGM_BASS[step % BGM_BASS.length];
+    if (m) bgmNote(m, when, BGM_STEP * 0.86, 'square', 0.5);
+    if (b) bgmNote(b, when, BGM_STEP * 1.75, 'triangle', 0.55);
+    if (step % 8 === 2) bgmNote(96, when, 0.02, 'square', 0.9);   /* soft hat tick */
+  }
+
+  function bgmTick() {
+    if (!actx || !BGM.on) return;
+    var horizon = actx.currentTime + 0.3;
+    var guard = 0;
+    while (BGM.next < horizon && guard++ < 40) {
+      bgmSchedule(BGM.step, BGM.next);
+      BGM.next += BGM_STEP;
+      BGM.step = (BGM.step + 1) % BGM_MELODY.length;
+    }
+  }
+
+  function bgmStart() {
+    if (!state.settings.bgm) { updateBgmUI(); return; }
+    try {
+      audioCtx();
+      if (!BGM.bus) {
+        BGM.bus = actx.createGain();
+        BGM.bus.gain.value = 0.075;
+        BGM.bus.connect(actx.destination);
+      }
+      BGM.want = true;
+      if (BGM.on) return;
+      BGM.on = true; BGM.step = 0; BGM.next = actx.currentTime + 0.12;
+      clearInterval(BGM.timer);
+      BGM.timer = setInterval(bgmTick, 60);
+    } catch (e) { /* audio unavailable */ }
+    updateBgmUI();
+  }
+
+  function bgmStop(keepWant) {
+    BGM.on = false;
+    if (!keepWant) BGM.want = false;
+    clearInterval(BGM.timer);
+    BGM.timer = null;
+    updateBgmUI();
+  }
+
+  function toggleBgm() {
+    state.settings.bgm = !state.settings.bgm;
+    save();
+    if (state.settings.bgm) bgmStart(); else bgmStop();
+    updateBgmUI();
+    toast(state.settings.bgm ? '🎵 BGM 켜짐' : '🎵 BGM 꺼짐');
+  }
+
+  function updateBgmUI() {
+    var btn = $('#bgmBtn');
+    if (btn) {
+      var on = !!state.settings.bgm;
+      btn.textContent = on ? '🎵 BGM ON' : '🎵 BGM OFF';
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var tg = $('#bgmToggle');
+    if (tg) tg.checked = !!state.settings.bgm;
+  }
 
   /* ---------------- avatar art ---------------- */
   function svgCat() {
@@ -1482,6 +1942,36 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       body + svgAcc(accKey) + '</svg>';
   }
 
+  /* An avatar that breathes and blinks: eyelid bars overlay the SVG eyes so
+     every character can blink without re-drawing its face. */
+  function lids() { return '<i class="lid l"></i><i class="lid r"></i>'; }
+
+  function liveAvatar(charKey, accKey, opts) {
+    opts = opts || {};
+    var cls = 'live-avatar char-' + charKey +
+      (opts.sleepy ? ' sleepy' : '') +
+      (opts.small ? ' small' : '') +
+      (opts.cls ? ' ' + opts.cls : '');
+    return '<div class="' + cls + '">' + avatarSVG(charKey, accKey) + lids() + '</div>';
+  }
+
+  /* Exhausted characters nap on a bed — pillow, blanket and floating Zzz. */
+  function sleepScene(charKey) {
+    return '<div class="sleep-scene" role="img" aria-label="자는 중">' +
+      '<svg class="bed" viewBox="0 0 72 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<rect x="2" y="7" width="13" height="12" rx="5" fill="#FFFFFF" stroke="#2D2A32" stroke-width="2"/>' +
+      '<rect x="4" y="19" width="64" height="13" rx="5" fill="#C7B6FF" stroke="#2D2A32" stroke-width="2"/>' +
+      '<path d="M22 20 h44 v11 h-44 z" fill="#FF9AA2" stroke="#2D2A32" stroke-width="2"/>' +
+      '<path d="M22 20 h8 v11 h-8 z" fill="#FFB3C1" stroke="#2D2A32" stroke-width="2"/>' +
+      '<rect x="6" y="32" width="5" height="9" rx="2" fill="#2D2A32"/>' +
+      '<rect x="61" y="32" width="5" height="9" rx="2" fill="#2D2A32"/>' +
+      '<path d="M54 8 h9 v5 h-9 z" fill="#FFFFFF" stroke="#2D2A32" stroke-width="2"/>' +
+      '</svg>' +
+      '<div class="sleep-char">' + liveAvatar(charKey, 'none', { sleepy: true }) + '</div>' +
+      '<div class="zzz" aria-hidden="true"><i>Z</i><i>z</i><i>z</i></div>' +
+      '</div>';
+  }
+
   /* ---------------- theme ---------------- */
   function applyTheme() {
     var t = THEMES[state.equipped.theme] ? state.equipped.theme : 'classic';
@@ -1499,13 +1989,121 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     var bar = $('#tabbar');
     if (bar) bar.classList.toggle('hidden', name === 'game');
     if (name !== 'game') stopTimer();
+    if (name === 'rest') startRestTick(); else stopRestTick();
     window.scrollTo(0, 0);
+  }
+
+  /* ---------------- live character stage ---------------- */
+  function stageIdleLine() {
+    var g = state.game;
+    if (!g) return '같이 한 판 해볼까?';
+    if (g.practice) return '연습 모드야, 편하게 해봐!';
+    if (isExhausted(g.charKey)) return 'Zzz… 체력이 없어서 너무 졸려…';
+    return '천천히, 네 속도로 가자!';
+  }
+
+  function stageSay(text, emoji, cls, hold) {
+    var bubble = $('#stageBubble');
+    var host = $('#stageChar');
+    var fx = $('#stageFx');
+    if (bubble) {
+      bubble.textContent = text;
+      bubble.classList.remove('pop');
+      /* force reflow so the pop animation replays on a repeated line */
+      void bubble.offsetWidth;
+      bubble.classList.add('pop', 'talk');
+    }
+    if (fx) fx.innerHTML = emoji ? '<span class="fx">' + emoji + '</span>' : '';
+    if (host && cls) {
+      host.classList.remove('react-happy', 'react-shake', 'react-jump', 'react-shield', 'react-hint');
+      void host.offsetWidth;
+      host.classList.add(cls);
+      setTimeout(function () { if (host) host.classList.remove(cls); }, 1100);
+    }
+    clearTimeout(stageTimer);
+    stageTimer = setTimeout(function () {
+      if (bubble) { bubble.textContent = stageIdleLine(); bubble.classList.remove('talk'); }
+      if (fx) fx.innerHTML = '';
+    }, hold || 2600);
+  }
+
+  function renderStage() {
+    var g = state.game;
+    if (!g) return;
+    var key = CHARS[g.charKey] ? g.charKey : 'cat';
+    var sleepy = isExhausted(key);
+    var host = $('#stageChar');
+    if (host) {
+      host.className = 'stage-char live-avatar char-' + key + (sleepy ? ' sleepy' : '');
+      host.innerHTML = avatarSVG(key, state.equipped.acc) + lids();
+    }
+    var nm = $('#stageName');
+    if (nm) {
+      nm.textContent = charOf(key).name + (g.practice ? ' · 연습' : '');
+      nm.classList.toggle('sleepy', sleepy);
+    }
+    var bubble = $('#stageBubble');
+    if (bubble && !bubble.classList.contains('talk')) bubble.textContent = stageIdleLine();
+  }
+
+  /* Which rows / cols / boxes are completely and correctly filled right now. */
+  function lineFull(board, idxs) {
+    var m = 0;
+    for (var k = 0; k < idxs.length; k++) {
+      var v = board[idxs[k]];
+      if (!v) return false;
+      if ((m >> v) & 1) return false;
+      m |= 1 << v;
+    }
+    return true;
+  }
+
+  function unitKeyList(board) {
+    var out = [], r, c, b, k, idx;
+    for (r = 0; r < 9; r++) {
+      idx = [];
+      for (c = 0; c < 9; c++) idx.push(r * 9 + c);
+      if (lineFull(board, idx)) out.push('r' + r);
+    }
+    for (c = 0; c < 9; c++) {
+      idx = [];
+      for (r = 0; r < 9; r++) idx.push(r * 9 + c);
+      if (lineFull(board, idx)) out.push('c' + c);
+    }
+    for (b = 0; b < 9; b++) {
+      idx = [];
+      var br = ((b / 3) | 0) * 3, bc = (b % 3) * 3;
+      for (k = 0; k < 9; k++) idx.push((br + ((k / 3) | 0)) * 9 + bc + (k % 3));
+      if (lineFull(board, idx)) out.push('b' + b);
+    }
+    return out;
+  }
+
+  function detectLineClear() {
+    var g = state.game;
+    if (!g) return 0;
+    var now = unitKeyList(g.board);
+    var prev = Array.isArray(g.clears) ? g.clears : [];
+    var fresh = 0;
+    for (var i = 0; i < now.length; i++) if (prev.indexOf(now[i]) < 0) fresh++;
+    g.clears = now;
+    return fresh;
+  }
+
+  function reactLineClear() {
+    var fresh = detectLineClear();
+    if (fresh <= 0) return 0;
+    if (fresh > 1) stageSay('우와! ' + fresh + '줄 한꺼번에 클리어!', '✨', 'react-happy');
+    else stageSay('나이스! 한 줄 클리어!', '✨', 'react-happy');
+    sfxSparkle();
+    return fresh;
   }
 
   /* ---------------- home ---------------- */
   function renderHome() {
     var p = state.profile;
     ensureToday();
+    syncEnergy();
 
     $('#hudNick').textContent = p.nick;
     $('#hudLv').textContent = 'Lv.' + p.level;
@@ -1518,7 +2116,19 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     $('#hudStreak').textContent = p.streak > 0 ? ('🔥 연속 ' + p.streak + '일') : '🔥 연속 0일';
 
     var ck = state.equipped.char;
-    $('#hudPowers').innerHTML = '<span class="hud-char">' + (CHAR_EMOJI[ck] || '🐱') + ' ' + charOf(ck).name + '</span>' + powerBadges(ck, { none: true });
+    var cHomeHp = hpOf(ck), cHomeMax = maxHp(ck);
+    $('#hudPowers').innerHTML =
+      '<span class="hud-char">' + (CHAR_EMOJI[ck] || '🐱') + ' ' + charOf(ck).name + '</span>' +
+      '<span class="hud-energy' + (cHomeHp <= 0 ? ' out' : '') + '">' +
+        (cHomeHp <= 0 ? '💤 탈진' : '⚡ ' + cHomeHp + '/' + cHomeMax) + '</span>' +
+      powerBadges(ck, { none: true });
+
+    var restSub = $('#restSub');
+    if (restSub) {
+      var dozing = Object.keys(CHARS).filter(function (k) { return isExhausted(k); }).length;
+      restSub.textContent = charOf(ck).name + ' ⚡' + cHomeHp + '/' + cHomeMax +
+        ' · 🧪 ' + elixirCount() + '개' + (dozing ? ' · 💤 ' + dozing + '명 자는 중' : '');
+    }
 
     var box = $('#avatarBox');
     box.className = 'avatar aura-' + state.equipped.aura;
@@ -1568,6 +2178,15 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 
   /* ---------------- play ---------------- */
   function renderPlay() {
+    syncEnergy();
+    var pe = $('#playEnergy');
+    if (pe) {
+      var pk = state.equipped.char, php = hpOf(pk), pmx = maxHp(pk);
+      pe.innerHTML = '<span class="play-energy-char">' + (CHAR_EMOJI[pk] || '🐱') + ' ' + charOf(pk).name + '</span>' +
+        '<span class="hud-energy' + (php <= 0 ? ' out' : '') + '">' +
+        (php <= 0 ? '💤 탈진 · 연습 모드로 가능' : '⚡ ' + php + '/' + pmx) + '</span>' +
+        '<button class="mini-link" data-act="go-rest">🛏️ 휴식실</button>';
+    }
     var html = '';
     Object.keys(DIFFS).forEach(function (k) {
       var d = DIFFS[k];
@@ -1657,6 +2276,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     }
 
     $('#soundToggle').checked = !!state.settings.sound;
+    updateBgmUI();
   }
 
   /* ---------------- shop (buy only) & inventory (equip only) ---------------- */
@@ -1703,6 +2323,12 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       '</div></div>';
   }
 
+  function energyBadge(key) {
+    var hp = hpOf(key), max = maxHp(key);
+    if (hp <= 0) return '<span class="pbadge energy out">💤 탈진 0/' + max + '</span>';
+    return '<span class="pbadge energy">⚡ ' + hp + '/' + max + '</span>';
+  }
+
   /* Inventory card: equip / unequip only — never a price. */
   function invItemCard(kind, key, item, charPreview) {
     var equipped = isEquipped(kind, key);
@@ -1712,9 +2338,12 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     } else {
       action = '<button class="btn small primary" data-equip="' + kind + '" data-key="' + key + '">장착</button>';
     }
+    if (kind === 'char' && hpOf(key) < maxHp(key) && elixirCount() > 0) {
+      action += '<button class="btn small ghost" data-act="rest-elixir" data-key="' + key + '" title="엘릭서 먹이기">🧪</button>';
+    }
     return '<div class="item inv-item' + (equipped ? ' equipped' : '') + '">' + itemPreview(kind, key, charPreview) +
       '<div class="item-body"><b>' + item.name + '</b><span>' + item.desc + '</span>' +
-      (kind === 'char' ? '<div class="pbadges">' + powerBadges(key, { none: true }) + '</div>' : '') +
+      (kind === 'char' ? '<div class="pbadges">' + powerBadges(key, { none: true }) + energyBadge(key) + '</div>' : '') +
       '</div>' +
       '<div class="item-actions">' + action + '</div></div>';
   }
@@ -1730,9 +2359,23 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       });
       $(pair[1]).innerHTML = html || '<p class="shop-empty">이 카테고리는 다 모았어요 🎉<br><span>가방에서 장착할 수 있어요.</span></p>';
     });
+    var itemsHost = $('#shopItems');
+    if (itemsHost) itemsHost.innerHTML = shopElixirCard();
+  }
+
+  function shopElixirCard() {
+    var afford = state.profile.stars >= ELIXIR_PRICE;
+    return '<div class="item shop-item elixir-item">' +
+      '<div class="item-preview elixir-preview">🧪</div>' +
+      '<div class="item-body"><b>레트로 엘릭서</b>' +
+      '<span>캐릭터 체력 ⚡+' + ELIXIR_HEAL + ' 즉시 회복 · 여러 개 쌓아둘 수 있어요</span>' +
+      '<div class="price">★ ' + ELIXIR_PRICE + ' · 보유 <b>' + elixirCount() + '개</b></div></div>' +
+      '<div class="item-actions"><button class="btn small primary' + (afford ? '' : ' cant') + '" data-act="buy-elixir">' +
+      (afford ? '구매' : '부족') + '</button></div></div>';
   }
 
   function renderInv() {
+    syncEnergy();
     $('#invStars').textContent = '★ ' + state.profile.stars;
     var ch = state.equipped.char;
     [['char', '#invChars'], ['acc', '#invAccs'], ['aura', '#invAuras'], ['theme', '#invThemes']].forEach(function (pair) {
@@ -1743,6 +2386,89 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       });
       $(pair[1]).innerHTML = html;
     });
+    var itemsHost = $('#invItems');
+    if (itemsHost) {
+      var n = elixirCount(), ckey = state.equipped.char;
+      itemsHost.innerHTML = '<div class="item inv-item">' +
+        '<div class="item-preview elixir-preview">🧪</div>' +
+        '<div class="item-body"><b>레트로 엘릭서</b><span>보유 ' + n + '개 · 체력 ⚡+' + ELIXIR_HEAL + ' 회복</span>' +
+        '<div class="price">' + charOf(ckey).name + ' ⚡' + hpOf(ckey) + '/' + maxHp(ckey) + '</div></div>' +
+        '<div class="item-actions">' +
+        '<button class="btn small primary" data-act="feed-equipped"' + (n > 0 && hpOf(ckey) < maxHp(ckey) ? '' : ' disabled') + '>먹이기</button>' +
+        '<button class="btn small ghost" data-act="go-shop">상점</button>' +
+        '</div></div>';
+    }
+  }
+
+  /* ---------------- rest room ---------------- */
+  function restStatus(key) {
+    var hp = hpOf(key), max = maxHp(key);
+    if (hp <= 0) return '💤 탈진 — 침대에서 자는 중';
+    if (hp >= max) return '⚡ 활기찬 상태';
+    return '다음 ⚡까지 ' + countdownText(msToNextHp(key));
+  }
+
+  function renderRest() {
+    if (!state) return;
+    syncEnergy();
+    var html = '';
+    Object.keys(CHARS).forEach(function (k) {
+      var c = CHARS[k], hp = hpOf(k), max = maxHp(k), ex = hp <= 0;
+      var hearts = '';
+      for (var i = 0; i < max; i++) hearts += '<i class="' + (i < hp ? 'on' : 'off') + '">⚡</i>';
+      var isEq = state.equipped.char === k;
+      html += '<div class="rest-card' + (ex ? ' exhausted' : '') + (isEq ? ' equipped' : '') + '">' +
+        '<div class="rest-visual">' +
+          (ex ? sleepScene(k) : '<div class="rest-stand">' + liveAvatar(k, isEq ? state.equipped.acc : 'none') + '</div>') +
+        '</div>' +
+        '<div class="rest-body">' +
+          '<b>' + c.name + (isEq ? ' <span class="tag-eq">장착</span>' : '') + '</b>' +
+          '<div class="hearts">' + hearts + '<span class="hp-num">' + hp + '/' + max + '</span></div>' +
+          '<span class="rest-sub">' + restStatus(k) + '</span>' +
+        '</div>' +
+        '<div class="rest-actions">' +
+          (isEq ? '' : '<button class="btn small ghost" data-act="rest-equip" data-key="' + k + '">장착</button>') +
+          '<button class="btn small primary" data-act="rest-elixir" data-key="' + k + '"' +
+            (elixirCount() > 0 && hp < max ? '' : ' disabled') + '>🧪</button>' +
+          '<button class="btn small ghost" data-act="rest-ad" data-key="' + k + '"' +
+            (hp < max ? '' : ' disabled') + '>📺</button>' +
+        '</div></div>';
+    });
+    var list = $('#restList');
+    if (list) list.innerHTML = html;
+    var note = $('#restNote');
+    if (note) {
+      note.innerHTML = '<span class="rest-note-item">🧪 보유 엘릭서 <b>' + elixirCount() + '개</b></span>' +
+        '<span class="rest-note-item">⏱ 10분마다 ⚡+1 자연 회복</span>' +
+        '<span class="rest-note-item">새 판 시작 시 ⚡-1 (이어하기는 그대로)</span>';
+    }
+    var ec = $('#restNote');
+    if (ec) ec.classList.toggle('all-rested', Object.keys(CHARS).every(function (k) { return hpOf(k) >= maxHp(k); }));
+    updateBgmUI();
+  }
+
+  function startRestTick() {
+    stopRestTick();
+    restTimerId = setInterval(function () {
+      if (!state) return;
+      if ($('#screen-rest').classList.contains('hidden')) { stopRestTick(); return; }
+      var gained = syncEnergy();
+      if (gained) { save(); renderRest(); }
+      else {
+        $$('#restList .rest-sub').forEach(function (el) {
+          var card = el.closest('.rest-card');
+          if (!card) return;
+          var btns = card.querySelector('[data-act="rest-elixir"]');
+          if (!btns) return;
+          var k = btns.getAttribute('data-key');
+          el.textContent = restStatus(k);
+        });
+      }
+    }, 1000);
+  }
+
+  function stopRestTick() {
+    if (restTimerId) { clearInterval(restTimerId); restTimerId = null; }
   }
 
   /* ---------------- grid & numpad ---------------- */
@@ -1864,6 +2590,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     var key = CHARS[g.charKey] ? g.charKey : 'cat';
     var ch = CHARS[key];
     var p = '<span class="gp-char">' + (CHAR_EMOJI[key] || '🐱') + ' ' + ch.name + '</span>';
+    if (g.practice) p += '<span class="pbadge practice">🎈 연습 모드 · 보상 없음</span>';
     p += '<span class="pbadge hint">💡 힌트 ' + hintBaseOf(g) + '</span>';
     if (ch.starBonus > 0) p += '<span class="pbadge star">★ +' + Math.round(ch.starBonus * 100) + '%</span>';
     if (ch.shield > 0) {
@@ -1877,8 +2604,10 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   function renderGame() {
     var g = state.game;
     if (!g) return;
+    if (!Array.isArray(g.clears) || !g.clears.length) g.clears = unitKeyList(g.board);
     $('#gameDiff').textContent = diffName(g);
     $('#gameTimer').textContent = formatTime(g.elapsed);
+    renderStage();
     renderPower();
     paintGrid();
     updateNumpad();
@@ -1955,13 +2684,16 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
           setTimeout(function () { if (cellEls[i]) cellEls[i].classList.remove('shieldflash'); }, 900);
         }
         toast('🛡 실수 실드 발동! 오답 1회를 막았어요');
+        stageSay('방패로 막았어!', '🛡️', 'react-shield');
       } else {
         g.mistakes++;
+        stageSay('앗, 여기 아닌가 봐!', '💧', 'react-shake');
       }
     } else {
       clearPeerNotes(i, v);
     }
     save(); paintGrid(); updateNumpad(); updateToolbar();
+    if (v === g.solution[i]) reactLineClear();
     checkWin();
   }
 
@@ -2011,12 +2743,28 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       setTimeout(function () { if (cellEls[i]) cellEls[i].classList.remove('hintflash'); }, 720);
     }
     beep(880, 0.1, 'triangle', 0.04);
+    var fresh = detectLineClear();
+    if (fresh > 0) {
+      stageSay('힌트 하나 나간다! 한 줄 클리어까지!', '💡', 'react-hint');
+      sfxSparkle();
+    } else {
+      stageSay('힌트 하나 나간다!', '💡', 'react-hint');
+    }
     if (hintLeft(g) === 0) toast('마지막 힌트 사용 · 더 필요하면 광고로 충전');
     checkWin();
   }
 
-  /* ---------------- hint refill (ad simulation) ---------------- */
-  var AD_SPONSOR = { brand: 'RETRO★MART', title: '별사탕 3+1', copy: '오늘만, 스도쿠 유저 한정', art: '🍬' };
+  /* ---------------- refill by ad simulation (hint / energy) ---------------- */
+  var AD_SPONSORS = {
+    hint: {
+      brand: 'RETRO★MART', title: '별사탕 3+1', copy: '오늘만, 스도쿠 유저 한정', art: '🍬',
+      foot: '시뮬레이션 광고 · 끝까지 보면 힌트 +1'
+    },
+    energy: {
+      brand: 'PIXEL⚡DRINK', title: '한 모금에 풀충전', copy: '레트로 캐릭터 공식 에너지', art: '🥤',
+      foot: '시뮬레이션 광고 · 끝까지 보면 체력 풀충전'
+    }
+  };
 
   function clearAdTimer() {
     if (adTimerId) { clearInterval(adTimerId); adTimerId = null; }
@@ -2038,17 +2786,20 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       '</div></div>', false);
   }
 
-  function startAdSim() {
+  function startAdSim(purpose, targetChar) {
     clearAdTimer();
+    adPurpose = purpose || 'hint';
+    adTargetChar = targetChar || null;
+    var sp = AD_SPONSORS[adPurpose] || AD_SPONSORS.hint;
     var t0 = Date.now();
     openModal('<div class="modal-card ad-card">' +
       '<div class="ad-top"><span class="ad-tag">AD</span><span class="ad-left"><b id="adSecs">' + AD_SECONDS + '</b>초</span></div>' +
       '<div class="ad-body">' +
-      '<div class="ad-art" aria-hidden="true">' + AD_SPONSOR.art + '</div>' +
-      '<div class="ad-copy"><span>' + AD_SPONSOR.brand + '</span><h2>' + AD_SPONSOR.title + '</h2>' + AD_SPONSOR.copy + '</div>' +
+      '<div class="ad-art" aria-hidden="true">' + sp.art + '</div>' +
+      '<div class="ad-copy"><span>' + sp.brand + '</span><h2>' + sp.title + '</h2>' + sp.copy + '</div>' +
       '</div>' +
       '<div class="ad-bar"><i id="adBar"></i></div>' +
-      '<p class="ad-foot">시뮬레이션 광고 · 끝까지 보면 힌트 +1</p>' +
+      '<p class="ad-foot">' + sp.foot + '</p>' +
       '</div>', false);
     adTimerId = setInterval(function () {
       var pct = Math.min(1, (Date.now() - t0) / (AD_SECONDS * 1000));
@@ -2060,6 +2811,23 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   }
 
   function finishAd() {
+    if (adPurpose === 'energy') {
+      var key = adTargetChar || state.equipped.char;
+      var before = hpOf(key), max = maxHp(key);
+      healHp(key, max);
+      save();
+      renderEnergySurfaces();
+      openModal('<div class="modal-card ad-done">' +
+        '<div class="ad-emoji">⚡</div>' +
+        '<h2>체력 풀충전!</h2>' +
+        '<p class="modal-sub">' + charOf(key).name + ' ⚡' + before + ' → <b>' + hpOf(key) + '/' + max + '</b><br>' +
+        '이제 정상 보상 플레이를 즐길 수 있어요!</p>' +
+        '<div class="modal-actions">' +
+        '<button class="btn ghost" data-act="close">나중에</button>' +
+        '<button class="btn primary" data-act="energy-go">바로 플레이</button>' +
+        '</div></div>', false);
+      return;
+    }
     var g = state.game;
     if (g && !g.finished) {
       g.hintCharges = (g.hintCharges || 0) + 1;
@@ -2105,6 +2873,9 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     g.finished = true;
     g.sel = -1;
     paintGrid();
+    detectLineClear();
+    stageSay('대박! 클리어!', '🎉', 'react-jump', 4200);
+    if (g.practice) { practiceWin(g); return; }
 
     var key = g.dailyDate ? 'daily' : g.diff;
     var baseStars = 0;
@@ -2167,7 +2938,35 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       levelUp: state.profile.level > lvBefore
     };
     chime();
-    showWinModal(pendingWin);
+    var winInfo = pendingWin;
+    /* let the character jump first, then celebrate in the modal */
+    setTimeout(function () { if (state.game === g) showWinModal(winInfo); }, 780);
+  }
+
+  /* Practice mode: full play, no stars / xp / records. */
+  function practiceWin(g) {
+    pendingWin = {
+      diff: g.diff, daily: !!g.dailyDate, secs: g.elapsed,
+      mistakes: g.mistakes, hints: g.hints, practice: true, stars: 0, xp: 0
+    };
+    save();
+    renderHome(); renderPlay();
+    chime();
+    var info = pendingWin;
+    setTimeout(function () { if (state.game === g) showPracticeWin(info); }, 780);
+  }
+
+  function showPracticeWin(info) {
+    var nm = info.daily ? '데일리 챌린지' : (DIFFS[info.diff] ? DIFFS[info.diff].name : '스도쿠');
+    openModal('<div class="modal-card win practice">' +
+      '<div class="win-emoji">🎈</div>' +
+      '<h2>연습 완료!</h2>' +
+      '<p class="win-sub">' + nm + ' · ' + formatTime(info.secs) + ' · 오답 ' + info.mistakes + ' · 힌트 ' + info.hints + '</p>' +
+      '<div class="practice-note">연습 모드는 별·경험치 보상이 없어요.<br>체력이 회복되거나 엘릭서를 먹이면 보상 플레이를 할 수 있어요.</div>' +
+      '<div class="modal-actions">' +
+      '<button class="btn ghost" data-act="win-home">홈으로</button>' +
+      '<button class="btn primary" data-act="win-again">한 판 더</button>' +
+      '</div></div>', false);
   }
 
   function showWinModal(info) {
@@ -2194,6 +2993,13 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   function startGame(diffKey, opts) {
     opts = opts || {};
     ensureToday();
+    syncEnergy();
+    var charKey = CHARS[state.equipped.char] ? state.equipped.char : 'cat';
+    var practice = !!opts.practice;
+    if (!practice && hpOf(charKey) <= 0) {
+      openEnergyGate(diffKey, opts);
+      return;
+    }
     var dailyDate = opts.dailyDate || null;
     var data, seed;
     if (dailyDate) {
@@ -2203,16 +3009,18 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       data = generatePuzzle(diffKey, seed);
     }
     var board = data.puzzle.slice();
-    var charKey = CHARS[state.equipped.char] ? state.equipped.char : 'cat';
+    if (!practice) spendHp(charKey);
     var ch = CHARS[charKey];
     state.game = {
       id: data.puzzle.join(''),
       diff: diffKey || 'normal',
       dailyDate: dailyDate,
+      practice: practice,
       board: board,
       solution: data.solution.slice(),
       given: board.map(function (v) { return v > 0; }),
       notes: Array.from({ length: 81 }, function () { return []; }),
+      clears: [],
       sel: -1,
       notesMode: false,
       mistakes: 0,
@@ -2231,6 +3039,40 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     showScreen('game');
     renderGame();
     startTimer();
+    stageSay('오늘도 한 판 가보자고!', practice ? '🎈' : '✨', null, 3000);
+  }
+
+  /* Soft stamina gate: a tired character never blocks the game. */
+  function openEnergyGate(diffKey, opts) {
+    var key = state.equipped.char, ch = charOf(key);
+    pendingStart = { diff: diffKey, opts: opts || {} };
+    var hasElixir = elixirCount() > 0;
+    openModal('<div class="modal-card energy-gate">' +
+      '<div class="gate-visual">' + sleepScene(key) + '</div>' +
+      '<h2>' + ch.name + '가 탈진했어요</h2>' +
+      '<p class="modal-sub">체력 <b>⚡0/' + maxHp(key) + '</b> · 10분마다 ⚡1씩 회복돼요.<br>' +
+      '그래도 게임은 막지 않아요. 아래에서 골라 주세요!</p>' +
+      '<div class="gate-list">' +
+      '<button class="gate-opt" data-act="gate-practice"><b>연습 모드로 플레이</b>' +
+      '<span>별·경험치 보상 없이 자유롭게</span></button>' +
+      '<button class="gate-opt" data-act="gate-rest"><b>다른 캐릭터로 교체</b>' +
+      '<span>체력이 남은 캐릭터로 정상 보상 플레이</span></button>' +
+      '<button class="gate-opt' + (hasElixir ? '' : ' dim') + '" data-act="gate-elixir"' + (hasElixir ? '' : ' disabled') + '>' +
+      '<b>엘릭서 먹이기</b><span>' +
+      (hasElixir ? '보유 ' + elixirCount() + '개 · ⚡+' + ELIXIR_HEAL + ' 즉시 회복' : '엘릭서 없음 · 상점 ★' + ELIXIR_PRICE) +
+      '</span></button>' +
+      '<button class="gate-opt" data-act="gate-ad"><b>📺 광고 보고 체력 풀충전</b>' +
+      '<span>5초 시뮬레이션 광고</span></button>' +
+      '</div>' +
+      '<div class="modal-actions"><button class="btn ghost" data-act="close">닫기</button></div>' +
+      '</div>', false);
+  }
+
+  function resumePendingStart() {
+    var ps = pendingStart;
+    pendingStart = null;
+    if (!ps) { renderRest(); return; }
+    startGame(ps.diff, ps.opts);
   }
 
   function resumeGame() {
@@ -2365,6 +3207,31 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     toast(item.name + ' 구매 완료! 가방에서 장착할 수 있어요');
   }
 
+  /* Elixir is a consumable: bought again and again, stored as a count. */
+  function openElixirBuy() {
+    if (state.profile.stars < ELIXIR_PRICE) { toast('별 포인트가 부족해요 (필요 ★' + ELIXIR_PRICE + ')'); return; }
+    openModal('<div class="modal-card">' +
+      '<div class="ad-emoji">🧪</div>' +
+      '<h2 style="margin-top:8px">레트로 엘릭서</h2>' +
+      '<p class="modal-sub">★' + ELIXIR_PRICE + '을 사용해 1개 구매해요.<br>' +
+      '보유 ★' + state.profile.stars + ' → <b>★' + (state.profile.stars - ELIXIR_PRICE) + '</b><br>' +
+      '엘릭서 ' + elixirCount() + '개 → <b>' + (elixirCount() + 1) + '개</b></p>' +
+      '<div class="modal-actions">' +
+      '<button class="btn ghost" data-act="close">취소</button>' +
+      '<button class="btn primary" data-act="elixir-buy-confirm">구매하기</button>' +
+      '</div></div>', false);
+  }
+
+  function doBuyElixir() {
+    if (state.profile.stars < ELIXIR_PRICE) { closeModal(); toast('별 포인트가 부족해요'); return; }
+    state.profile.stars -= ELIXIR_PRICE;
+    state.items.elixir = elixirCount() + 1;
+    save();
+    closeModal();
+    renderHome(); renderShop(); renderInv(); renderRest(); renderRecords();
+    toast('🧪 레트로 엘릭서 구매 완료 · 보유 ' + elixirCount() + '개');
+  }
+
   /* ---------------- events ---------------- */
   function bindEvents() {
     $$('.tab').forEach(function (t) {
@@ -2430,6 +3297,17 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     });
     $('#resetBtn').addEventListener('click', openReset);
 
+    var bgmBtn = $('#bgmBtn');
+    if (bgmBtn) bgmBtn.addEventListener('click', toggleBgm);
+    var bgmToggle = $('#bgmToggle');
+    if (bgmToggle) bgmToggle.addEventListener('change', toggleBgm);
+    var restCard = $('#restCard');
+    if (restCard) restCard.addEventListener('click', function () { renderRest(); showScreen('rest'); });
+    var restBack = $('#restBack');
+    if (restBack) restBack.addEventListener('click', function () { renderHome(); showScreen('home'); });
+    var restShop = $('#restShop');
+    if (restShop) restShop.addEventListener('click', function () { renderShop(); showScreen('shop'); });
+
     document.addEventListener('click', function (e) {
       var eqBtn = e.target.closest('[data-equip]');
       if (eqBtn && eqBtn.getAttribute('data-equip')) {
@@ -2466,15 +3344,61 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 
     window.addEventListener('pagehide', save);
     document.addEventListener('visibilitychange', function () {
-      if (document.visibilityState === 'hidden') save();
+      if (document.visibilityState === 'hidden') {
+        save();
+        if (BGM.on) bgmStop(true);
+      } else if (state.settings.bgm && BGM.want) {
+        bgmStart();
+      }
     });
   }
 
   function handleAct(btn) {
     var act = btn.getAttribute('data-act');
     if (act === 'close') { closeModal(); return; }
-    if (act === 'ad-watch') { startAdSim(); return; }
+    if (act === 'ad-watch') { startAdSim('hint'); return; }
     if (act === 'hint-use') { closeModal(); useHint(); return; }
+    if (act === 'buy-elixir') { openElixirBuy(); return; }
+    if (act === 'elixir-buy-confirm') { doBuyElixir(); return; }
+    if (act === 'feed-equipped') { feedElixir(state.equipped.char); return; }
+    if (act === 'go-shop') { renderShop(); showScreen('shop'); return; }
+    if (act === 'go-rest') { renderRest(); showScreen('rest'); return; }
+    if (act === 'rest-equip') {
+      equip('char', btn.getAttribute('data-key'));
+      renderRest();
+      if (pendingStart) resumePendingStart();
+      return;
+    }
+    if (act === 'rest-elixir') {
+      feedElixir(btn.getAttribute('data-key') || state.equipped.char);
+      renderRest();
+      return;
+    }
+    if (act === 'rest-ad') {
+      startAdSim('energy', btn.getAttribute('data-key') || state.equipped.char);
+      return;
+    }
+    if (act === 'gate-practice') {
+      var ps = pendingStart;
+      pendingStart = null;
+      closeModal();
+      if (ps) {
+        var o = {}, k;
+        for (k in ps.opts) { if (Object.prototype.hasOwnProperty.call(ps.opts, k)) o[k] = ps.opts[k]; }
+        o.practice = true;
+        startGame(ps.diff, o);
+      }
+      return;
+    }
+    if (act === 'gate-rest') { closeModal(); renderRest(); showScreen('rest'); return; }
+    if (act === 'gate-elixir') {
+      if (!feedElixir(state.equipped.char)) return;
+      closeModal();
+      resumePendingStart();
+      return;
+    }
+    if (act === 'gate-ad') { startAdSim('energy', state.equipped.char); return; }
+    if (act === 'energy-go') { closeModal(); resumePendingStart(); return; }
     if (act === 'pick') {
       var d = btn.getAttribute('data-diff');
       closeModal();
@@ -2497,7 +3421,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       closeModal();
       applyTheme();
       save();
-      renderHome(); renderPlay(); renderRecords(); renderShop(); renderInv();
+      renderHome(); renderPlay(); renderRecords(); renderShop(); renderInv(); renderRest();
       showScreen('home');
       toast('모두 초기화했어요');
       return;
@@ -2522,9 +3446,20 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   }
 
   /* ---------------- init ---------------- */
+  function armAudioGesture() {
+    var kick = function () {
+      document.removeEventListener('pointerdown', kick, true);
+      document.removeEventListener('keydown', kick, true);
+      if (state && state.settings.bgm) bgmStart();
+    };
+    document.addEventListener('pointerdown', kick, true);
+    document.addEventListener('keydown', kick, true);
+  }
+
   function init() {
     state = load();
     ensureToday();
+    syncEnergy();
     applyTheme();
     buildGrid();
     buildNumpad();
@@ -2534,10 +3469,27 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     renderRecords();
     renderShop();
     renderInv();
+    renderRest();
     if (state.game) renderGame();
     showScreen('home');
+    armAudioGesture();
+    updateBgmUI();
     save();
   }
+
+  /* Small read-only hook for on-device checks (no secrets, local only). */
+  window.RetroSudoku = {
+    version: 3,
+    getState: function () { return state; },
+    hpOf: hpOf,
+    maxHp: maxHp,
+    healHp: healHp,
+    syncEnergy: syncEnergy,
+    startGame: startGame,
+    isBgmPlaying: function () { return !!BGM.on; },
+    stageText: function () { var b = $('#stageBubble'); return b ? b.textContent : ''; },
+    showScreen: showScreen
+  };
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
