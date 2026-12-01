@@ -784,7 +784,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 .rest-note-bar.all-rested .rest-note-item:first-child{background:#E6FBF0}
 .rest-list{display:flex;flex-direction:column;gap:10px}
 .rest-card{
-  display:flex;align-items:center;gap:10px;
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px;
   background:var(--paper);border:2px solid var(--ink);border-radius:14px;
   box-shadow:var(--shadow-sm);padding:9px 10px;
 }
@@ -795,7 +795,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   width:48px;height:48px;border:2px solid var(--ink);border-radius:12px;
   background:var(--lav-soft);overflow:hidden;
 }
-.rest-body{flex:1;min-width:0}
+.rest-body{flex:1 1 55%;min-width:0}
 .rest-body b{display:block;font-size:13.5px}
 .tag-eq{
   font-size:8.5px;font-weight:800;background:var(--lav);color:#fff;
