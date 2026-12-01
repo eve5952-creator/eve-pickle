@@ -1092,7 +1092,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     <div class="rest-note-bar" id="restNote"></div>
     <div class="rest-list" id="restList"></div>
     <button class="btn ghost wide" id="restShop">🛍️ 상점에서 엘릭서 사기</button>
-    <p class="home-foot">⚡는 10분마다 1씩 자연 회복 · 새 판 시작 시 1 소모(이어하기는 그대로)</p>
+    <p class="home-foot">⚡는 1시간마다 1씩 자연 회복 · 새 판 시작 시 1 소모(이어하기는 그대로)</p>
   </section>
 
   <!-- ============ GAME ============ -->
@@ -1392,7 +1392,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     goldking: { key: 'goldking', name: '골드킹', desc: '황금 왕 · 만능',      price: 5400,
                 hints: 4, starBonus: 0.50, hp: 12, fur: '#FFD87A' }
   };
-  var ENERGY_REGEN_MS = 10 * 60 * 1000;   /* ⚡ +1 every 10 minutes */
+  var ENERGY_REGEN_MS = 60 * 60 * 1000;   /* ⚡ +1 every hour (60 minutes) */
   var ELIXIR_PRICE = 200;
   var ELIXIR_HEAL = 2;
   var CHAR_EMOJI = { cat: '🐱', rabbit: '🐰', robot: '🤖', luna: '🦊', goldking: '👑' };
@@ -1708,7 +1708,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   function hpOf(key) { return energyEntry(key).hp; }
   function isExhausted(key) { return hpOf(key) <= 0; }
 
-  /* Natural recovery: one ⚡ every 10 minutes, per character, offline included. */
+  /* Natural recovery: one ⚡ every hour, per character, offline included. */
   function syncEnergy() {
     var now = Date.now(), changed = false;
     Object.keys(CHARS).forEach(function (k) {
@@ -2707,7 +2707,9 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     var hp = hpOf(key), max = maxHp(key);
     if (hp <= 0) return '💤 탈진 — 침대에서 자는 중';
     if (hp >= max) return '⚡ 활기찬 상태';
-    return '다음 ⚡까지 ' + countdownText(msToNextHp(key));
+    /* 1시간 주기라 막 소모한 직후 남은 시간이 정확히 60분이 될 수 있다.
+       MM:SS 표기가 60:00으로 넘어가지 않도록 59:59에서 시작한다. */
+    return '다음 ⚡까지 ' + countdownText(Math.min(msToNextHp(key), ENERGY_REGEN_MS - 1000));
   }
 
   function renderRest() {
@@ -2748,7 +2750,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     var note = $('#restNote');
     if (note) {
       note.innerHTML = '<span class="rest-note-item">🧪 보유 엘릭서 <b>' + elixirCount() + '개</b></span>' +
-        '<span class="rest-note-item">⏱ 10분마다 ⚡+1 자연 회복</span>' +
+        '<span class="rest-note-item">⏱ 1시간마다 ⚡+1 자연 회복</span>' +
         '<span class="rest-note-item">새 판 시작 시 ⚡-1 (이어하기는 그대로)</span>';
       var ec = $('#restNote');
       ec.classList.toggle('all-rested', Object.keys(CHARS).every(function (k) { return hpOf(k) >= maxHp(k); }));
@@ -3505,7 +3507,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     openModal('<div class="modal-card energy-gate">' +
       '<div class="gate-visual">' + sleepScene(key) + '</div>' +
       '<h2>' + ch.name + '가 탈진했어요</h2>' +
-      '<p class="modal-sub">체력 <b>⚡0/' + maxHp(key) + '</b> · 10분마다 ⚡1씩 회복돼요.<br>' +
+      '<p class="modal-sub">체력 <b>⚡0/' + maxHp(key) + '</b> · 1시간마다 ⚡1씩 회복돼요.<br>' +
       '그래도 게임은 막지 않아요. 아래에서 골라 주세요!</p>' +
       '<div class="gate-list">' +
       '<button class="gate-opt" data-act="gate-practice"><b>연습 모드로 플레이</b>' +
