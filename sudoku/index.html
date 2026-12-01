@@ -884,9 +884,15 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   100%{transform:scale(1)}
 }
 
-/* speech bubble that pops above (or below) the tapped avatar */
+/* speech bubble that pops above (or below) the tapped avatar.
+   It is a child of the tapped character's card, so the card is the containing
+   block: the bubble holds its place above the head while the page scrolls. */
+.card.profile,
+.item{position:relative}
+.card.profile.pet-on,
+.item.pet-on{z-index:40}
 .pet-bubble{
-  position:fixed;z-index:70;left:0;top:0;
+  position:absolute;z-index:6;left:0;top:0;
   max-width:min(76vw,270px);
   background:#fff;border:2px solid var(--ink);border-radius:12px;
   box-shadow:3px 3px 0 var(--ink);padding:7px 10px;
@@ -2247,7 +2253,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     return line;
   }
 
-  function petBubbleEl() {
+  function petBubbleEl(anchor) {
     var el = document.getElementById('petBubble');
     if (!el) {
       el = document.createElement('div');
@@ -2255,9 +2261,15 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       el.className = 'pet-bubble';
       el.setAttribute('role', 'status');
       el.setAttribute('aria-live', 'polite');
-      document.body.appendChild(el);
     }
+    /* The bubble is a child of the tapped character's own box, not of <body>,
+       so it is positioned against that box and scrolls away with it. */
+    if (el.parentNode !== anchor) anchor.appendChild(el);
     return el;
+  }
+
+  function petAnchorOf(host) {
+    return (host.closest && host.closest('.item, .card.profile')) || host.parentNode || host;
   }
 
   function hidePetBubble() {
@@ -2265,21 +2277,29 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     petTimer = null;
     var el = document.getElementById('petBubble');
     if (el) el.classList.remove('on', 'below');
+    $$('.pet-on').forEach(function (n) { n.classList.remove('pet-on'); });
   }
 
   function petSay(host, text) {
-    var b = petBubbleEl();
-    var vw = window.innerWidth || 360;
-    var vh = window.innerHeight || 640;
+    var anchor = petAnchorOf(host) || host;
+    var b = petBubbleEl(anchor);
     b.classList.remove('on', 'below');
     b.textContent = text;
     b.style.visibility = 'hidden';
+    /* measure at left 0 so the shrink-to-fit width is the full max-width */
+    b.style.left = '0px';
+    b.style.top = '0px';
     var bw = b.offsetWidth, bh = b.offsetHeight;
+    /* Offsets are measured against the anchor box, not the viewport: the card
+       travels with the page, so the bubble keeps its spot above the head. */
     var r = host.getBoundingClientRect();
-    var cx = r.left + r.width / 2;
-    var left = Math.min(Math.max(6, cx - bw / 2), Math.max(6, vw - bw - 6));
+    var ar = anchor.getBoundingClientRect();
+    var ox = anchor.clientLeft || 0, oy = anchor.clientTop || 0;
+    var aw = anchor.clientWidth || ar.width;
+    var cx = r.left + r.width / 2 - ar.left - ox;
+    var left = Math.min(Math.max(5, cx - bw / 2), Math.max(5, aw - bw - 5));
     var below = (r.top - bh - 12) < 6;
-    var top = below ? Math.min(r.bottom + 12, vh - bh - 8) : (r.top - bh - 12);
+    var top = below ? (r.bottom - ar.top - oy + 12) : (r.top - ar.top - oy - bh - 12);
     b.style.left = Math.round(left) + 'px';
     b.style.top = Math.round(top) + 'px';
     b.style.setProperty('--tail', Math.round(Math.min(Math.max(16, cx - left), bw - 16)) + 'px');
@@ -2287,8 +2307,10 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     b.style.visibility = '';
     void b.offsetWidth;
     b.classList.add('on');
+    $$('.pet-on').forEach(function (n) { if (n !== anchor) n.classList.remove('pet-on'); });
+    if (anchor.classList) anchor.classList.add('pet-on');
     clearTimeout(petTimer);
-    petTimer = setTimeout(function () { b.classList.remove('on'); }, 2200);
+    petTimer = setTimeout(hidePetBubble, 2200);
   }
 
   function petTouch(host) {
