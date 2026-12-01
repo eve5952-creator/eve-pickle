@@ -833,6 +833,45 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   background:var(--cream-2);border:2px dashed #C9C2E6;border-radius:10px;padding:8px 10px;
 }
 .elixir-preview{font-size:26px;background:#F3FFF6}
+
+/* ============================================================
+   v1.4 : character speech + hint flight (flyer / spark / write-in)
+   ============================================================ */
+.hint-flyer{
+  position:fixed;z-index:60;pointer-events:none;
+  display:grid;place-items:center;
+  background:var(--lav-soft);
+  border:2px solid var(--ink);border-radius:12px;
+  box-shadow:3px 3px 0 var(--ink);
+  will-change:transform;
+  transform-origin:50% 90%;
+}
+.hint-flyer svg{width:100%;height:100%;display:block}
+
+.hint-spark{
+  position:fixed;z-index:61;pointer-events:none;
+  font-size:13px;line-height:1;
+  animation:hintSpark .62s ease-out forwards;
+}
+@keyframes hintSpark{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(-18deg)}
+  32%{opacity:1;transform:translate(-50%,-50%) scale(1.1) rotate(4deg)}
+  100%{opacity:0;transform:translate(calc(-50% + var(--sx,0px)),calc(-50% + var(--sy,0px))) scale(.9) rotate(12deg)}
+}
+
+/* the digit the character writes pops in from its pencil stroke */
+.cell .write-digit{
+  display:block;animation:writeIn .52s cubic-bezier(.2,1.5,.4,1) both;
+}
+@keyframes writeIn{
+  0%{opacity:0;transform:scale(2.1) rotate(-13deg)}
+  55%{opacity:1;transform:scale(.88) rotate(3deg)}
+  100%{opacity:1;transform:scale(1) rotate(0)}
+}
+@media (prefers-reduced-motion: reduce){
+  .hint-flyer,.hint-spark{display:none}
+  .cell .write-digit{animation:none}
+}
 </style>
 </head>
 <body data-theme="classic">
@@ -922,7 +961,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       <div class="banner-art bag-art" aria-hidden="true">🎒</div>
     </button>
 
-    <p class="home-foot">v1.3 · 캐릭터 리액션 · 8비트 BGM · 체력 휴식실</p>
+    <p class="home-foot">v1.4 · 캐릭터 대사 · 힌트 비행 연출 · 8비트 BGM · 체력 휴식실</p>
   </section>
 
   <!-- ============ PLAY ============ -->
@@ -1325,6 +1364,80 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 
   function charOf(key) { return CHARS[key] || CHARS.cat; }
 
+  /* Speech bank — every character keeps its own voice. Two rules:
+     1) idle chatter is warm and personality-only,
+     2) toolbar/hint lines describe the ACTION, never whether an entry was right.
+     The game must never tell the player if a number is correct. */
+  var CHAR_LINES = {
+    cat: {
+      idle: ['오늘도 천천히 간다냥~', '냥냥, 집중 모드 켰다냥!', '한 칸만 더 채워보자냥!', '숨 한 번 쉬고 다시 보면 보인다냥~'],
+      start: '좋아, 한 판 놀아보자냥!',
+      notesOn: '메모 모드 켰다냥~',
+      notesOff: '메모는 잠깐 접어둘까냥?',
+      undo: '방금 거 취소했냥!',
+      undoNone: '되돌릴 게 없다냥~',
+      erase: '깨끗하게 지웠다냥!',
+      eraseNone: '지울 게 없는데냥?',
+      errorsOn: '오답 체크 켜졌냥~',
+      errorsOff: '오답 체크 숨겼다냥!',
+      hint: '여기에 써줬냥!'
+    },
+    rabbit: {
+      idle: ['같이 힘내보자!', '천천히 해도 괜찮아, 내가 응원할게!', '한 칸씩 채우다 보면 금방 끝나!', '오늘도 우리가 제일 잘할 거야!'],
+      start: '자, 같이 가보자!',
+      notesOn: '메모로 꼼꼼히 적어보자!',
+      notesOff: '메모 접고 바로 가자!',
+      undo: '살짝 되돌릴게~',
+      undoNone: '되돌릴 게 없어~ 괜찮아!',
+      erase: '싹 지웠어! 다시 해보자!',
+      eraseNone: '지울 게 없네? 깨끗해!',
+      errorsOn: '오답 체크 켰어! 같이 살펴보자!',
+      errorsOff: '오답 체크 껐어! 눈으로만 보자!',
+      hint: '여기! 내가 살짝 알려줄게!'
+    },
+    robot: {
+      idle: ['삐빅! 시스템 정상 가동 중.', '연산 준비 완료. 화이팅_출력!', '스도쿠_코어 온라인. 삐-!', '데이터 수집 중...'],
+      start: '부팅 완료. 스도쿠_모드 개시!',
+      notesOn: '삐빅! 메모_모드 활성화!',
+      notesOff: '메모_모드 비활성화. 삐-',
+      undo: '롤백 명령 실행 완료.',
+      undoNone: '롤백 실패. 기록 없음.',
+      erase: '데이터 소거 완료. 삐-!',
+      eraseNone: '소거할 데이터 없음. 삐-',
+      errorsOn: '오답_감지 시스템 ON.',
+      errorsOff: '오답_감지 시스템 OFF.',
+      hint: '정답_데이터 전송 완료. 삐빅!'
+    },
+    luna: {
+      idle: ['후후, 오늘은 어디까지 가볼까?', '달빛 아래서 풀면 더 잘 풀려.', '서두르지 마. 우아하게 가자.', '이 정도는 눈감고도 풀 수 있지.'],
+      start: '후후, 시작해 볼까.',
+      notesOn: '후후, 메모로 흔적을 남겨볼까?',
+      notesOff: '메모는 이쯤에서 접어두자.',
+      undo: '한 수 물러주는 거야.',
+      undoNone: '되돌릴 수가 없어. 아직 아무것도 안 했잖아.',
+      erase: '깔끔하게 비웠어.',
+      eraseNone: '비울 것도 없는데, 서두르지 마.',
+      errorsOn: '후후, 흐트러진 곳을 표시해 줄게.',
+      errorsOff: '이제 표시는 숨길게.',
+      hint: '이 칸, 내가 살짝 얹어줄게.'
+    },
+    goldking: {
+      idle: ['크하하! 오늘의 판도 짐의 것이다!', '오늘도 정복해보자꾸나!', '짐의 실력을 보여줄 시간이로다!', '물러서라, 퍼즐이여!'],
+      start: '크하하! 짐이 직접 나서겠다!',
+      notesOn: '짐이 메모를 허하노라!',
+      notesOff: '메모는 이제 그만!',
+      undo: '이전 수로 되돌리겠다!',
+      undoNone: '무엇을 되돌리겠느냐? 아무것도 없도다!',
+      erase: '크하하, 싹 지워버려라!',
+      eraseNone: '지울 것이 없다! 깨끗하구나!',
+      errorsOn: '짐의 눈이 틀린 곳을 지켜보마!',
+      errorsOff: '감시는 잠시 접어두겠다.',
+      hint: '크하하, 짐이 직접 적어주마!'
+    }
+  };
+
+  function charLines(key) { return CHAR_LINES[key] || CHAR_LINES.cat; }
+
   function powerBadges(key, opts) {
     opts = opts || {};
     var c = charOf(key);
@@ -1368,6 +1481,12 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   var adTimerId = null;
   var AD_SECONDS = 5;
   var lastFocusCell = -1;
+
+  /* v1.4: idle chatter + hint flight */
+  var idleTimer = null;
+  var lastIdleLine = '';
+  var hintFlying = false;
+  var writeCellIdx = -1;
 
   /* ---------------- storage ---------------- */
   function freshEnergy() {
@@ -1665,12 +1784,6 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
      tone, so a mistake is never announced by audio. */
   function sfxClick() { beep(880, 0.055, 'square', 0.045); }
 
-  /* A tiny sparkle that belongs to a cleared line, never to a number entry. */
-  function sfxSparkle() {
-    beep(1046, 0.07, 'square', 0.032);
-    setTimeout(function () { beep(1568, 0.09, 'square', 0.028); }, 70);
-  }
-
   /* ---------------- BGM: pure Web Audio chiptune loop ---------------- */
   /* 64 eighth-note steps (A/B section) in C major. 0 = rest. */
   var BGM_MELODY = [
@@ -1964,17 +2077,53 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     var bar = $('#tabbar');
     if (bar) bar.classList.toggle('hidden', name === 'game');
     if (name !== 'game') stopTimer();
+    if (name === 'game') startIdleChatter(); else stopIdleChatter();
     if (name === 'rest') startRestTick(); else stopRestTick();
     window.scrollTo(0, 0);
   }
 
   /* ---------------- live character stage ---------------- */
+  /* One random idle line in the character's own voice, never the same twice
+     in a row, so the stage keeps murmuring while the player thinks. */
+  function pickIdleLine(key) {
+    var bank = charLines(key).idle;
+    var line = bank[Math.floor(Math.random() * bank.length)];
+    for (var guard = 0; line === lastIdleLine && guard < 6; guard++) {
+      line = bank[Math.floor(Math.random() * bank.length)];
+    }
+    lastIdleLine = line;
+    return line;
+  }
+
   function stageIdleLine() {
     var g = state.game;
     if (!g) return '같이 한 판 해볼까?';
+    var key = CHARS[g.charKey] ? g.charKey : 'cat';
+    if (isExhausted(key)) return 'Zzz… 체력이 없어서 너무 졸려…';
     if (g.practice) return '연습 모드야, 편하게 해봐!';
-    if (isExhausted(g.charKey)) return 'Zzz… 체력이 없어서 너무 졸려…';
-    return '천천히, 네 속도로 가자!';
+    return pickIdleLine(key);
+  }
+
+  function startIdleChatter() {
+    stopIdleChatter();
+    idleTimer = setInterval(function () {
+      if (!state || !state.game || hintFlying) return;
+      var scr = $('#screen-game');
+      if (!scr || scr.classList.contains('hidden')) return;
+      if (document.visibilityState === 'hidden') return;
+      if (!document.getElementById('modalRoot').classList.contains('hidden')) return;
+      if (Date.now() < stageHoldUntil) return;
+      var bubble = $('#stageBubble');
+      if (!bubble) return;
+      bubble.textContent = stageIdleLine();
+      bubble.classList.remove('pop', 'talk');
+      void bubble.offsetWidth;
+      bubble.classList.add('pop');
+    }, 5200);
+  }
+
+  function stopIdleChatter() {
+    if (idleTimer) { clearInterval(idleTimer); idleTimer = null; }
   }
 
   function stageSay(text, emoji, cls, hold) {
@@ -2066,15 +2215,6 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     var fresh = 0;
     for (var i = 0; i < now.length; i++) if (prev.indexOf(now[i]) < 0) fresh++;
     g.clears = now;
-    return fresh;
-  }
-
-  function reactLineClear() {
-    var fresh = detectLineClear();
-    if (fresh <= 0) return 0;
-    if (fresh > 1) stageSay('우와! ' + fresh + '줄 한꺼번에 클리어!', '✨', 'react-happy');
-    else stageSay('나이스! 한 줄 클리어!', '✨', 'react-happy');
-    sfxSparkle();
     return fresh;
   }
 
@@ -2501,7 +2641,9 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 
       var html;
       if (v) {
-        html = String(v);
+        html = (i === writeCellIdx)
+          ? '<span class="write-digit">' + v + '</span>'
+          : String(v);
       } else if (g.notes[i] && g.notes[i].length) {
         html = '<span class="notes">';
         for (var n = 1; n <= 9; n++) {
@@ -2653,6 +2795,9 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     g.board[i] = v;
     g.notes[i] = [];
     sfxClick();
+    /* No verdict: the character never reacts to whether the entry was right.
+       The only exception is the shield power, which is a game rule (it eats one
+       mistake) and is announced as a shield notice on its own. */
     if (v !== g.solution[i]) {
       if (g.shield > 0) {
         g.shield--;
@@ -2662,16 +2807,13 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
           setTimeout(function () { if (cellEls[i]) cellEls[i].classList.remove('shieldflash'); }, 900);
         }
         toast('🛡 실수 실드 발동! 오답 1회를 막았어요');
-        stageSay('방패로 막았어!', '🛡️', 'react-shield');
       } else {
         g.mistakes++;
-        stageSay('앗, 여기 아닌가 봐!', '💧', 'react-shake');
       }
     } else {
       clearPeerNotes(i, v);
     }
     save(); paintGrid(); updateNumpad(); updateToolbar();
-    if (v === g.solution[i]) reactLineClear();
     checkWin();
   }
 
@@ -2679,28 +2821,201 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     var g = state.game;
     if (!g || g.finished) return;
     var i = g.sel;
-    if (i < 0) return;
+    if (i < 0) { toast('먼저 칸을 골라 주세요'); return; }
     if (g.given[i]) { toast('주어진 숫자는 지울 수 없어요'); return; }
-    if (!g.board[i] && (!g.notes[i] || !g.notes[i].length)) return;
+    var L = charLines(g.charKey);
+    if (!g.board[i] && (!g.notes[i] || !g.notes[i].length)) {
+      stageSay(L.eraseNone, '🧽', null);
+      return;
+    }
     pushUndo();
     g.board[i] = 0;
     g.notes[i] = [];
     save(); paintGrid(); updateNumpad();
+    stageSay(L.erase, '🧽', 'react-hint');
   }
 
   function undo() {
     var g = state.game;
-    if (!g || !g.stack.length) { toast('되돌릴 동작이 없어요'); return; }
+    if (!g) return;
+    var L = charLines(g.charKey);
+    if (!g.stack.length) { stageSay(L.undoNone, '↩️', null); return; }
     var s = g.stack.pop();
     g.board = s.board;
     g.notes = s.notes;
     g.mistakes = s.mistakes;
     save(); paintGrid(); updateNumpad();
+    stageSay(L.undo, '↩️', 'react-hint');
+  }
+
+  /* ---------------- hint: the character flies to the cell and writes it ---------------- */
+  function canFly() {
+    try {
+      if (typeof Element === 'undefined' || !Element.prototype.animate) return false;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function whenDone(anim, cb) {
+    if (anim && anim.finished && anim.finished.then) {
+      anim.finished.then(function () { cb(); }, function () { cb(); });
+    } else {
+      setTimeout(cb, 480);
+    }
+  }
+
+  function flashCell(el) {
+    if (!el) return;
+    el.classList.add('hintflash');
+    setTimeout(function () { if (el) el.classList.remove('hintflash'); }, 720);
+  }
+
+  /* Sparkles + a pencil puff at the cell the character just wrote into. */
+  function burstAt(el) {
+    if (!el) return;
+    var r = el.getBoundingClientRect();
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    var glyphs = ['✨', '✏️', '⭐', '✨', '✏️'];
+    for (var k = 0; k < glyphs.length; k++) {
+      var s = document.createElement('span');
+      s.className = 'hint-spark';
+      s.setAttribute('aria-hidden', 'true');
+      s.textContent = glyphs[k];
+      var ang = (-Math.PI / 2) + (k - (glyphs.length - 1) / 2) * 0.6;
+      var dist = 19 + Math.random() * 13;
+      s.style.left = cx + 'px';
+      s.style.top = cy + 'px';
+      s.style.setProperty('--sx', Math.round(Math.cos(ang) * dist) + 'px');
+      s.style.setProperty('--sy', Math.round(Math.sin(ang) * dist) + 'px');
+      s.style.animationDelay = (k * 26) + 'ms';
+      document.body.appendChild(s);
+      dropLater(s);
+    }
+  }
+
+  function dropLater(node) {
+    setTimeout(function () { if (node && node.parentNode) node.parentNode.removeChild(node); }, 1000);
+  }
+
+  /* Write the answer into the board. animated=true lets the digit pop in from
+     the character's pencil stroke instead of just appearing. */
+  function applyHint(i, animated) {
+    var g = state.game;
+    if (!g) return;
+    var cell = cellEls[i];
+    pushUndo();
+    g.board[i] = g.solution[i];
+    g.notes[i] = [];
+    g.hints++;
+    clearPeerNotes(i, g.board[i]);
+    g.sel = i;
+    writeCellIdx = animated ? i : -1;
+    save();
+    paintGrid(); updateNumpad(); updateToolbar();
+    flashCell(cell);
+    if (animated) {
+      burstAt(cell);
+      beep(1046, 0.07, 'triangle', 0.035);
+      setTimeout(function () { beep(1568, 0.09, 'square', 0.03); }, 90);
+      setTimeout(function () {
+        writeCellIdx = -1;
+        if (state.game === g) paintGrid();
+      }, 640);
+    } else {
+      beep(880, 0.1, 'triangle', 0.04);
+    }
+    if (hintLeft(g) === 0) toast('마지막 힌트 사용 · 더 필요하면 광고로 충전');
+    checkWin();
+  }
+
+  /* The equipped avatar leaves the stage, arcs to the target cell's on-screen
+     coordinates, writes the digit with a sparkle, then flies home. */
+  function flyHint(i) {
+    var g = state.game;
+    var host = $('#stageChar');
+    var cell = cellEls[i];
+    var key = CHARS[g.charKey] ? g.charKey : 'cat';
+    if (!host || !cell || !canFly()) { applyHint(i, false); return; }
+
+    /* keep the landing spot on screen without disturbing an already visible cell */
+    var vr = cell.getBoundingClientRect();
+    var vh = window.innerHeight || 0;
+    if (vr.top < 4 || vr.bottom > vh - 4) {
+      try { cell.scrollIntoView({ block: 'center' }); } catch (e) { cell.scrollIntoView(); }
+    }
+
+    var from = host.getBoundingClientRect();
+    var to = cell.getBoundingClientRect();
+    var size = 42;
+    var sx = from.left + from.width / 2 - size / 2;
+    var sy = from.top + from.height / 2 - size / 2;
+    var dx = (to.left + to.width / 2 - size / 2) - sx;
+    var dy = (to.top + to.height / 2 - size / 2) - sy;
+    var hop = Math.max(26, Math.min(64, Math.abs(dy) * 0.45 + 18));
+
+    var flyer = document.createElement('div');
+    flyer.className = 'hint-flyer char-' + key;
+    flyer.setAttribute('aria-hidden', 'true');
+    flyer.style.left = sx + 'px';
+    flyer.style.top = sy + 'px';
+    flyer.style.width = size + 'px';
+    flyer.style.height = size + 'px';
+    flyer.innerHTML = avatarSVG(key, state.equipped.acc);
+    document.body.appendChild(flyer);
+
+    hintFlying = true;
+    host.style.opacity = '0';
+    stageSay(charLines(key).hint, '✏️', null, 2800);
+
+    var cleanup = function () {
+      if (flyer && flyer.parentNode) flyer.parentNode.removeChild(flyer);
+      flyer = null;
+      if (host) host.style.opacity = '1';
+      hintFlying = false;
+    };
+    var alive = function () {
+      var scr = $('#screen-game');
+      return state.game === g && scr && !scr.classList.contains('hidden');
+    };
+
+    var outward = flyer.animate([
+      { transform: 'translate(0px,0px) scale(1) rotate(0deg)' },
+      { transform: 'translate(' + (dx * 0.52) + 'px,' + (dy * 0.52 - hop) + 'px) scale(.88) rotate(-9deg)', offset: .55 },
+      { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.74) rotate(0deg)' }
+    ], { duration: 470, easing: 'cubic-bezier(.35,.05,.45,1)', fill: 'forwards' });
+
+    whenDone(outward, function () {
+      if (!alive()) {
+        /* the player left mid-flight: still grant the hint they paid for */
+        if (state.game === g && !g.board[i]) applyHint(i, false);
+        cleanup();
+        return;
+      }
+      applyHint(i, true);
+      setTimeout(function () {
+        if (!alive() || !flyer) { cleanup(); return; }
+        var home = flyer.animate([
+          { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.74) rotate(0deg)' },
+          { transform: 'translate(' + (dx * 0.5) + 'px,' + (dy * 0.5 - hop * 0.7) + 'px) scale(.9) rotate(7deg)', offset: .5 },
+          { transform: 'translate(0px,0px) scale(1) rotate(0deg)' }
+        ], { duration: 400, easing: 'ease-in-out', fill: 'forwards' });
+        whenDone(home, function () {
+          cleanup();
+          if (host) {
+            host.classList.remove('react-hint');
+            void host.offsetWidth;
+            host.classList.add('react-hint');
+            setTimeout(function () { if (host) host.classList.remove('react-hint'); }, 620);
+          }
+        });
+      }, 360);
+    });
   }
 
   function useHint() {
     var g = state.game;
-    if (!g || g.finished) return;
+    if (!g || g.finished || hintFlying) return;
     if (hintLeft(g) <= 0) { openHintNotice(); return; }
     var i = g.sel;
     if (i < 0 || g.board[i] === g.solution[i]) {
@@ -2709,27 +3024,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       if (!empties.length) { toast('지금은 채울 칸이 없어요'); return; }
       i = empties[Math.floor(Math.random() * empties.length)];
     }
-    pushUndo();
-    g.board[i] = g.solution[i];
-    g.notes[i] = [];
-    g.hints++;
-    clearPeerNotes(i, g.board[i]);
-    g.sel = i;
-    save(); paintGrid(); updateNumpad(); updateToolbar();
-    if (cellEls[i]) {
-      cellEls[i].classList.add('hintflash');
-      setTimeout(function () { if (cellEls[i]) cellEls[i].classList.remove('hintflash'); }, 720);
-    }
-    beep(880, 0.1, 'triangle', 0.04);
-    var fresh = detectLineClear();
-    if (fresh > 0) {
-      stageSay('힌트 하나 나간다! 한 줄 클리어까지!', '💡', 'react-hint');
-      sfxSparkle();
-    } else {
-      stageSay('힌트 하나 나간다!', '💡', 'react-hint');
-    }
-    if (hintLeft(g) === 0) toast('마지막 힌트 사용 · 더 필요하면 광고로 충전');
-    checkWin();
+    flyHint(i);
   }
 
   /* ---------------- refill by ad simulation (hint / energy) ---------------- */
@@ -2828,13 +3123,17 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     g.notesMode = !g.notesMode;
     updateToolbar();
     save();
-    toast(g.notesMode ? '메모 모드 ON — 후보 숫자를 적어요' : '메모 모드 OFF');
+    var L = charLines(g.charKey);
+    stageSay(g.notesMode ? L.notesOn : L.notesOff, '✏️', null);
   }
 
   function toggleErrors() {
     state.settings.errors = !state.settings.errors;
     save(); paintGrid(); updateToolbar();
-    toast(state.settings.errors ? '오답 표시 ON' : '오답 표시 OFF');
+    var g = state.game;
+    if (!g) return;
+    var L = charLines(g.charKey);
+    stageSay(state.settings.errors ? L.errorsOn : L.errorsOff, '👁️', null);
   }
 
   function checkWin() {
@@ -3017,7 +3316,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     showScreen('game');
     renderGame();
     startTimer();
-    stageSay('오늘도 한 판 가보자고!', practice ? '🎈' : '✨', null, 3000);
+    stageSay(pickIdleLine(charKey), practice ? '🎈' : '✨', null, 3000);
   }
 
   /* Soft stamina gate: a tired character never blocks the game. */
@@ -3464,6 +3763,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   /* Small read-only hook for on-device checks (no secrets, local only). */
   window.RetroSudoku = {
     version: 3,
+    appVersion: '1.4',
     getState: function () { return state; },
     hpOf: hpOf,
     maxHp: maxHp,
@@ -3474,6 +3774,8 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     bgmStep: function () { return BGM.step; },
     audioTime: function () { return actx ? Math.round(actx.currentTime * 100) / 100 : -1; },
     stageText: function () { var b = $('#stageBubble'); return b ? b.textContent : ''; },
+    hintFlying: function () { return hintFlying; },
+    flyerCount: function () { return document.querySelectorAll('.hint-flyer').length; },
     showScreen: showScreen
   };
 
