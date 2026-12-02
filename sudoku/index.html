@@ -93,7 +93,7 @@ ul{list-style:none}
 /* ---------- shell ---------- */
 .app{
   max-width:520px;margin:0 auto;
-  padding:14px 16px calc(104px + env(safe-area-inset-bottom));
+  padding:calc(14px + env(safe-area-inset-top)) 16px calc(104px + env(safe-area-inset-bottom));
 }
 .screen{display:block;animation:screenIn .18s ease-out}
 @keyframes screenIn{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
@@ -1188,8 +1188,15 @@ body[data-dark="1"] .grid{box-shadow:4px 4px 0 #05070D}
    v1.8 : landscape — board left, character/tools/numpad right
    ============================================================ */
 @media (orientation:landscape) and (max-height:660px){
-  .app{max-width:900px;padding:6px 10px 6px}
-  .tabbar{max-width:900px;padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom))}
+  .app{
+    max-width:900px;
+    padding:calc(6px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right))
+            calc(6px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));
+  }
+  .tabbar{
+    max-width:900px;
+    padding:4px calc(6px + env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left));
+  }
   .tab span{font-size:15px}
   .toast{bottom:auto;top:calc(6px + env(safe-area-inset-top))}
 
@@ -1208,10 +1215,10 @@ body[data-dark="1"] .grid{box-shadow:4px 4px 0 #05070D}
   /* game: one screen, no scrolling */
   #screen-game{
     display:grid;
-    grid-template-columns:calc(100dvh - 74px) minmax(0,1fr);
+    grid-template-columns:calc(100dvh - 74px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) minmax(0,1fr);
     grid-template-rows:auto auto auto auto 1fr auto;
     column-gap:12px;row-gap:4px;
-    height:calc(100dvh - 12px);
+    height:calc(100dvh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
     overflow:hidden;
   }
   #screen-game .game-top{grid-column:1/3;grid-row:1;margin:0}
