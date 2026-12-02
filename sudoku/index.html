@@ -46,6 +46,16 @@
   --cell-sel:#DDD5FF;
   --grid-line:#CFC8EA;
   --board-bg:#FFFFFF;
+
+  /* muted text · dashed borders · soft surfaces (re-themed for night mode) */
+  --muted:#6E6779;
+  --muted-2:#8A8295;
+  --muted-3:#948CA0;
+  --placeholder:#BDB6C8;
+  --dash:#C9C2E6;
+  --surface-soft:#FFFDF9;
+  --note-ink:#8A7FC0;
+  --note-ink-strong:#6B5BB8;
 }
 body[data-theme="sakura"]{
   --cell-peer:#FFF0F4; --cell-same:#FFD9E2; --cell-sel:#FFC6D5;
@@ -159,7 +169,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   background:repeating-linear-gradient(90deg,var(--lav) 0 6px,var(--lav-dark) 6px 8px);
   transition:width .35s ease;
 }
-.xp-num{font-family:var(--mono);font-size:9.5px;font-weight:700;color:#7B7488;min-width:38px;text-align:right}
+.xp-num{font-family:var(--mono);font-size:9.5px;font-weight:700;color:var(--muted-3);min-width:38px;text-align:right}
 .chip-row{display:flex;gap:6px;flex-wrap:wrap}
 .chip{
   font-size:11px;font-weight:700;
@@ -179,7 +189,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 .resume-ico{font-size:18px}
 .resume-text{flex:1;display:flex;flex-direction:column;min-width:0}
 .resume-text b{font-size:13px}
-.resume-text i{font-style:normal;font-size:11px;color:#5C5570}
+.resume-text i{font-style:normal;font-size:11px;color:var(--muted)}
 .resume-go{font-size:14px;color:var(--lav-dark);font-weight:800}
 
 /* ---------- banners ---------- */
@@ -190,7 +200,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   color:var(--lav-dark);margin-bottom:3px;
 }
 .banner h2{font-size:16.5px;letter-spacing:-.03em;line-height:1.25}
-.banner p{font-size:11.5px;color:#5E5768;margin-top:4px}
+.banner p{font-size:11.5px;color:var(--muted);margin-top:4px}
 .banner.classic{background:linear-gradient(120deg,#FFFFFF 55%, var(--lav-soft) 100%)}
 .banner.daily{background:linear-gradient(120deg,#FFFDF6 40%, var(--peach-soft) 100%)}
 .banner.shop{background:linear-gradient(120deg,#FFFFFF 50%, #FFE9EE 100%)}
@@ -230,13 +240,13 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 }
 .badge.cleared{background:var(--green);color:var(--ink);border:2px solid var(--ink)}
 .home-foot{
-  text-align:center;font-size:10px;color:#8A8295;margin:18px 0 4px;
+  text-align:center;font-size:10px;color:var(--muted-2);margin:18px 0 4px;
   font-family:var(--mono);letter-spacing:.02em;
 }
 
 /* ---------- section screens ---------- */
 .screen-title{font-size:20px;letter-spacing:-.03em}
-.screen-sub{font-size:12px;color:#6E6779;margin:4px 0 14px}
+.screen-sub{font-size:12px;color:var(--muted);margin:4px 0 14px}
 .sec-title{
   font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;font-weight:800;
   color:var(--lav-dark);margin:20px 0 8px;text-transform:uppercase;
@@ -259,7 +269,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 }
 .diff-info{flex:1;min-width:0}
 .diff-info b{display:block;font-size:15px}
-.diff-info span{display:block;font-size:11px;color:#6E6779;margin-top:2px}
+.diff-info span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
 .diff-go{
   flex:0 0 auto;font-family:var(--mono);font-size:11px;font-weight:800;
   background:var(--lav);color:#fff;border:2px solid var(--ink);border-radius:9px;
@@ -269,10 +279,10 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 .daily-row{display:flex;align-items:center;gap:11px;margin-top:12px;background:var(--peach-soft)}
 .daily-row .diff-badge{background:var(--peach)}
 .daily-row:active{transform:translate(2px,2px);box-shadow:0 0 0}
-.guide{margin-top:14px;background:#FFFDF9}
+.guide{margin-top:14px;background:var(--surface-soft)}
 .guide h3{font-size:13.5px;margin-bottom:8px}
 .guide li{
-  position:relative;padding-left:15px;font-size:12px;color:#544E60;margin-bottom:6px;line-height:1.5;
+  position:relative;padding-left:15px;font-size:12px;color:var(--muted);margin-bottom:6px;line-height:1.5;
 }
 .guide li::before{
   content:"";position:absolute;left:0;top:6px;width:7px;height:7px;
@@ -286,7 +296,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   box-shadow:var(--shadow-sm);padding:10px 12px;
 }
 .stat b{display:block;font-family:var(--mono);font-size:20px;line-height:1.15;letter-spacing:-.02em}
-.stat span{display:block;font-size:10.5px;color:#6E6779;margin-top:2px}
+.stat span{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
 .perdiff{display:flex;flex-direction:column;gap:8px}
 .pd-row{
   display:flex;align-items:center;gap:10px;background:var(--paper);
@@ -294,7 +304,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   padding:9px 11px;font-size:12px;
 }
 .pd-row .pd-name{font-weight:800;flex:1}
-.pd-row .pd-cell{font-family:var(--mono);font-size:11px;color:#5C5570}
+.pd-row .pd-cell{font-family:var(--mono);font-size:11px;color:var(--muted)}
 .pd-row .pd-cell b{color:var(--lav-dark)}
 .recent{display:flex;flex-direction:column;gap:8px}
 .rec-row{
@@ -312,11 +322,11 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 .rec-tag.master{background:#F1E9FF}
 .rec-tag.daily{background:var(--peach)}
 .rec-time{font-family:var(--mono);font-weight:800;font-size:12px}
-.rec-meta{color:#6E6779;font-size:10.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rec-meta{color:var(--muted);font-size:10.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rec-star{font-family:var(--mono);font-size:10.5px;font-weight:800;color:var(--peach-deep)}
 .empty{
-  font-size:12px;color:#7A7385;text-align:center;padding:16px 10px;
-  border:2px dashed #C9C2E6;border-radius:12px;background:#FFFDF9;
+  font-size:12px;color:var(--muted-2);text-align:center;padding:16px 10px;
+  border:2px dashed var(--dash);border-radius:12px;background:var(--surface-soft);
 }
 .settings{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .switch-row{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:700}
@@ -359,7 +369,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 .item-preview svg{width:100%;height:100%;display:block}
 .item-body{flex:1;min-width:0}
 .item-body b{display:block;font-size:13px}
-.item-body span{display:block;font-size:10.5px;color:#6E6779;margin:1px 0 5px}
+.item-body span{display:block;font-size:10.5px;color:var(--muted);margin:1px 0 5px}
 .item-body .price{font-family:var(--mono);font-size:11px;font-weight:800;color:var(--peach-deep)}
 .item-actions{display:flex;gap:6px;align-items:center}
 .swatches{display:flex;gap:5px}
@@ -379,7 +389,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 .iconbtn:active{transform:translate(2px,2px);box-shadow:0 0 0}
 .game-meta{flex:1;display:flex;align-items:baseline;gap:8px}
 .game-meta b{font-size:15px}
-.game-meta span{font-family:var(--mono);font-size:12px;color:#6E6779}
+.game-meta span{font-family:var(--mono);font-size:12px;color:var(--muted)}
 .hint-pill{
   font-family:var(--mono);font-size:10px;font-weight:700;
   border:2px solid var(--ink);border-radius:999px;padding:3px 8px;background:var(--peach-soft);
@@ -418,8 +428,6 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 .cell.peer{background:var(--cell-peer)}
 .cell.same{background:var(--cell-same)}
 .cell.sel{background:var(--cell-sel);box-shadow:inset 0 0 0 2.5px var(--lav)}
-.cell.err{color:#D62D4A;background:#FFE3E8}
-.cell.err.sel{background:#FFD3DB}
 .cell.hintflash{animation:hintFlash .7s ease}
 @keyframes hintFlash{0%,100%{background:var(--cell-sel)}40%{background:var(--green)}}
 .cell .notes{
@@ -428,16 +436,16 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 }
 .cell .notes i{
   font-style:normal;font-size:clamp(6px,1.75vw,9px);font-weight:700;
-  color:#8A7FC0;display:grid;place-items:center;line-height:1;
+  color:var(--note-ink);display:grid;place-items:center;line-height:1;
 }
-.cell.same .notes i{color:#6B5BB8}
+.cell.same .notes i{color:var(--note-ink-strong)}
 
 .toolbar{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:12px}
 .tool{
   display:flex;flex-direction:column;align-items:center;gap:2px;
   font-size:9.5px;font-weight:700;padding:7px 2px;
   border:2px solid var(--ink);border-radius:10px;background:var(--paper);
-  box-shadow:2px 2px 0 var(--ink);color:#4E4759;
+  box-shadow:2px 2px 0 var(--ink);color:var(--muted);
 }
 .tool span{font-size:15px;line-height:1.1}
 .tool:active{transform:translate(2px,2px);box-shadow:0 0 0}
@@ -453,12 +461,12 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 }
 .numbtn:active{transform:translate(2px,2px);box-shadow:0 0 0}
 .numbtn .cnt{
-  position:absolute;top:1px;right:4px;font-size:8px;font-weight:700;color:#9A93A8;
+  position:absolute;top:1px;right:4px;font-size:8px;font-weight:700;color:var(--muted-3);
   font-family:var(--mono);
 }
 .numbtn.done{opacity:.35;background:var(--cream-2)}
 .save-note{
-  text-align:center;font-size:10px;color:#948CA0;margin-top:12px;font-family:var(--mono);
+  text-align:center;font-size:10px;color:var(--muted-3);margin-top:12px;font-family:var(--mono);
 }
 
 /* ---------- tab bar ---------- */
@@ -473,7 +481,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 }
 .tab{
   display:flex;flex-direction:column;align-items:center;gap:1px;
-  font-size:10px;font-weight:700;color:#8A8295;padding:5px 0 3px;border-radius:10px;
+  font-size:10px;font-weight:700;color:var(--muted-2);padding:5px 0 3px;border-radius:10px;
 }
 .tab span{font-size:17px;line-height:1.2;filter:grayscale(.55);opacity:.8}
 .tab.active{color:var(--lav-dark);background:var(--lav-soft)}
@@ -497,7 +505,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 }
 .modal.in .modal-card{transform:none}
 .modal-card h2{font-size:20px;letter-spacing:-.03em}
-.modal-sub{font-size:11.5px;color:#6E6779;margin-top:4px}
+.modal-sub{font-size:11.5px;color:var(--muted);margin-top:4px}
 .modal-actions{display:flex;gap:8px;margin-top:16px}
 .modal-actions .btn{flex:1}
 .sheet-card{
@@ -508,14 +516,14 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   transform:translateY(24px);transition:transform .2s ease;
 }
 .modal.in .sheet-card{transform:none}
-.sheet-grip{width:44px;height:5px;border-radius:999px;background:#CFC8DC;margin:2px auto 12px}
+.sheet-grip{width:44px;height:5px;border-radius:999px;background:var(--dash);margin:2px auto 12px}
 .sheet-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 
 /* win modal */
 .win{text-align:center}
 .win-emoji{font-size:44px;line-height:1;animation:bob 2.2s ease-in-out infinite}
 .win h2{margin-top:6px;font-size:23px}
-.win-sub{font-size:11.5px;color:#6E6779;margin-top:5px;font-family:var(--mono)}
+.win-sub{font-size:11.5px;color:var(--muted);margin-top:5px;font-family:var(--mono)}
 .win-rewards{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
 .reward{
   background:var(--paper);border:2px solid var(--ink);border-radius:12px;
@@ -523,7 +531,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 }
 .reward span{font-size:16px;display:block}
 .reward b{display:block;font-family:var(--mono);font-size:18px;margin-top:2px;color:var(--lav-dark)}
-.reward i{font-style:normal;font-size:10px;color:#6E6779}
+.reward i{font-style:normal;font-size:10px;color:var(--muted)}
 .levelup-note{
   margin-top:12px;font-size:11.5px;font-weight:800;color:var(--lav-dark);
   background:var(--lav-soft);border:2px dashed var(--lav);border-radius:10px;padding:7px;
@@ -554,7 +562,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 }
 .pbadge.hint{background:#FFF3CC}
 .pbadge.star{background:var(--peach-soft)}
-.pbadge.none{background:var(--cream-2);color:#7A7385;font-weight:700}
+.pbadge.none{background:var(--cream-2);color:var(--muted-2);font-weight:700}
 .pbadges{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 4px}
 
 .hud-powers{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:7px}
@@ -565,18 +573,18 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 .banner.inv{background:linear-gradient(120deg,#FFFFFF 45%, #E7F1FF 100%)}
 .sec-note{
   display:inline-block;margin-left:5px;font-size:9px;font-weight:700;letter-spacing:0;
-  color:#8A8295;text-transform:none;
+  color:var(--muted-2);text-transform:none;
 }
 
 /* shop / inventory cards */
 .item.cant .btn.cant,
-.btn.cant{background:var(--cream-2);color:#8A8295}
+.btn.cant{background:var(--cream-2);color:var(--muted-2)}
 .item.equipped{border-color:var(--lav);box-shadow:0 0 0 2px var(--lav-soft),2px 2px 0 var(--ink)}
 .shop-empty{
-  font-size:11.5px;color:#7A7385;text-align:center;padding:14px 10px;line-height:1.6;
-  border:2px dashed #C9C2E6;border-radius:12px;background:#FFFDF9;
+  font-size:11.5px;color:var(--muted-2);text-align:center;padding:14px 10px;line-height:1.6;
+  border:2px dashed var(--dash);border-radius:12px;background:var(--surface-soft);
 }
-.shop-empty span{font-size:10.5px;color:#948CA0}
+.shop-empty span{font-size:10.5px;color:var(--muted-3)}
 .btn.wide{width:100%;margin-top:16px}
 
 /* in-game power line */
@@ -612,8 +620,8 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 .ad-emoji{font-size:40px;line-height:1;animation:bob 2.2s ease-in-out infinite}
 .ad-intro h2,.ad-done h2{margin-top:8px}
 .ad-note{
-  margin-top:12px;text-align:left;font-size:10.5px;line-height:1.55;color:#5C5570;
-  background:var(--cream-2);border:2px dashed #C9C2E6;border-radius:10px;padding:8px 10px;
+  margin-top:12px;text-align:left;font-size:10.5px;line-height:1.55;color:var(--muted);
+  background:var(--cream-2);border:2px dashed var(--dash);border-radius:10px;padding:8px 10px;
 }
 .ad-card{padding:14px 14px 16px;background:#FFFDF4}
 .ad-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
@@ -621,7 +629,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   font-family:var(--mono);font-size:9px;font-weight:800;letter-spacing:.16em;
   background:var(--ink);color:var(--cream);border-radius:4px;padding:2px 6px;
 }
-.ad-left{font-family:var(--mono);font-size:10.5px;font-weight:700;color:#6E6779}
+.ad-left{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--muted)}
 .ad-left b{font-size:14px;color:var(--lav-dark)}
 .ad-body{
   display:flex;align-items:center;gap:12px;padding:14px 12px;
@@ -640,7 +648,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   letter-spacing:.14em;color:var(--lav-dark);margin-bottom:2px;
 }
 .ad-copy h2{font-size:17px;letter-spacing:-.03em;line-height:1.2}
-.ad-copy p{margin-top:3px;font-size:10.5px;color:#5E5768}
+.ad-copy p{margin-top:3px;font-size:10.5px;color:var(--muted)}
 .ad-bar{
   height:12px;margin-top:12px;background:var(--cream-2);
   border:2px solid var(--ink);border-radius:999px;overflow:hidden;
@@ -650,7 +658,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   background:repeating-linear-gradient(90deg,var(--lav) 0 6px,var(--lav-dark) 6px 8px);
   transition:width .1s linear;
 }
-.ad-foot{text-align:center;font-family:var(--mono);font-size:9.5px;color:#948CA0;margin-top:8px}
+.ad-foot{text-align:center;font-family:var(--mono);font-size:9.5px;color:var(--muted-3);margin-top:8px}
 
 /* ============================================================
    v1.2 : live character · 8-bit BGM · stamina / rest room
@@ -700,7 +708,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:.1em;
   color:var(--lav-dark);margin-bottom:3px;
 }
-.stage-name.sleepy{color:#8A8295}
+.stage-name.sleepy{color:var(--muted-2)}
 .stage-bubble{
   position:relative;display:inline-block;max-width:100%;
   font-size:11.5px;font-weight:700;line-height:1.35;color:var(--ink);
@@ -723,7 +731,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 .bgm-btn{
   font-family:var(--mono);font-size:9px;font-weight:800;letter-spacing:.04em;
   border:2px solid var(--ink);border-radius:999px;background:var(--cream-2);
-  padding:4px 8px;box-shadow:1px 1px 0 var(--ink);white-space:nowrap;color:#7A7385;
+  padding:4px 8px;box-shadow:1px 1px 0 var(--ink);white-space:nowrap;color:var(--muted-2);
 }
 .bgm-btn.on{background:var(--peach);color:var(--ink)}
 .bgm-btn:active{transform:translate(1px,1px);box-shadow:0 0 0}
@@ -779,14 +787,14 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 .hearts{display:flex;align-items:center;gap:1px;margin:3px 0 2px;flex-wrap:wrap}
 .hearts i{font-style:normal;font-size:11px;line-height:1}
 .hearts i.off{opacity:.2;filter:grayscale(1)}
-.hp-num{font-family:var(--mono);font-size:9.5px;font-weight:800;color:#7A7385;margin-left:4px}
-.rest-sub{display:block;font-size:9.5px;color:#6E6779;font-family:var(--mono)}
+.hp-num{font-family:var(--mono);font-size:9.5px;font-weight:800;color:var(--muted-2);margin-left:4px}
+.rest-sub{display:block;font-size:9.5px;color:var(--muted);font-family:var(--mono)}
 .rest-actions{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px;justify-content:flex-end;width:100%;margin-top:2px}
 .rest-actions .btn{padding:6px 10px;font-size:11px;border-radius:9px;flex:0 0 auto}
-.rest-card.locked{background:#FFFDF9}
-.rest-card.locked .rest-body b{color:#6E6779}
+.rest-card.locked{background:var(--surface-soft)}
+.rest-card.locked .rest-body b{color:var(--muted)}
 .tag-lock{
-  font-size:8.5px;font-weight:800;background:var(--cream-2);color:#7A7385;
+  font-size:8.5px;font-weight:800;background:var(--cream-2);color:var(--muted-2);
   border-radius:999px;padding:1px 6px;vertical-align:middle;
 }
 
@@ -815,12 +823,12 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   padding:9px 11px;
 }
 .gate-opt b{display:block;font-size:12.5px}
-.gate-opt span{display:block;font-size:10.5px;color:#6E6779;margin-top:1px}
+.gate-opt span{display:block;font-size:10.5px;color:var(--muted);margin-top:1px}
 .gate-opt:active{transform:translate(2px,2px);box-shadow:0 0 0}
 .gate-opt:disabled{opacity:.5;box-shadow:1px 1px 0 var(--ink);cursor:default}
 .practice-note{
-  margin-top:12px;font-size:11px;line-height:1.5;color:#5C5570;
-  background:var(--cream-2);border:2px dashed #C9C2E6;border-radius:10px;padding:8px 10px;
+  margin-top:12px;font-size:11px;line-height:1.5;color:var(--muted);
+  background:var(--cream-2);border:2px dashed var(--dash);border-radius:10px;padding:8px 10px;
 }
 .elixir-preview{font-size:26px;background:#F3FFF6}
 
@@ -935,6 +943,15 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   padding:4px 7px;box-shadow:1px 1px 0 var(--ink);color:var(--lav-dark);
 }
 .help-btn:active{transform:translate(1px,1px);box-shadow:0 0 0}
+.dark-btn{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  font-size:11px;line-height:1;width:26px;height:26px;
+  border:2px solid var(--ink);border-radius:999px;background:var(--cream-2);
+  box-shadow:1px 1px 0 var(--ink);
+}
+.dark-btn:active{transform:translate(1px,1px);box-shadow:0 0 0}
+.dark-btn.on{background:var(--lav-soft)}
+.game-top .dark-btn{width:30px;height:30px;font-size:12px}
 .nick-edit{
   flex:0 0 auto;font-size:10.5px;line-height:1;
   border:2px solid var(--ink);border-radius:8px;background:var(--cream-2);
@@ -943,7 +960,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 .nick-edit:active{transform:translate(1px,1px);box-shadow:0 0 0}
 .profile-top{justify-content:flex-start}
 .profile-top .streak{margin-left:auto}
-.profile-hello{font-size:10.5px;font-weight:700;color:#8A8295;margin-top:3px}
+.profile-hello{font-size:10.5px;font-weight:700;color:var(--muted-2);margin-top:3px}
 
 .shake{animation:shakeX .42s ease}
 @keyframes shakeX{
@@ -980,18 +997,18 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 .onboard-mochi{width:66px;height:66px}
 .nick-label{
   display:block;font-family:var(--mono);font-size:10px;font-weight:800;
-  letter-spacing:.06em;color:#6E6779;margin-bottom:5px;
+  letter-spacing:.06em;color:var(--muted);margin-bottom:5px;
 }
 .nick-input{
   width:100%;font-family:var(--sans);font-size:17px;font-weight:800;color:var(--ink);
   background:var(--paper);border:2px solid var(--ink);border-radius:10px;
   box-shadow:inset 2px 2px 0 rgba(45,42,50,.07);padding:11px 12px;text-align:center;
 }
-.nick-input::placeholder{color:#BDB6C8;font-weight:700}
+.nick-input::placeholder{color:var(--placeholder);font-weight:700}
 .nick-input:focus{outline:none;border-color:var(--lav);box-shadow:2px 2px 0 var(--lav-soft)}
-.nick-hint{font-size:10px;color:#8A8295;margin-top:6px;text-align:center}
-.onboard-sub{font-size:12px;font-weight:700;color:#5F5870;line-height:1.5;margin:2px 0 4px;text-align:center}
-.onboard-foot{font-size:10px;color:#9A93A8;text-align:center;margin-top:11px}
+.nick-hint{font-size:10px;color:var(--muted-2);margin-top:6px;text-align:center}
+.onboard-sub{font-size:12px;font-weight:700;color:var(--muted);line-height:1.5;margin:2px 0 4px;text-align:center}
+.onboard-foot{font-size:10px;color:var(--muted-3);text-align:center;margin-top:11px}
 .onboard .btn.wide,.tutorial .btn.wide,.help .btn.wide{margin-top:9px}
 
 /* --- tutorial --- */
@@ -1017,7 +1034,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 .tut-cell:nth-child(n+13){border-bottom:0}
 .tut-cell.filled{color:var(--cell-user);animation:cellPop .32s ease}
 @keyframes cellPop{0%{transform:scale(.5);opacity:.2}70%{transform:scale(1.12)}100%{transform:scale(1)}}
-.tut-cell.blank{color:#BDB6C8}
+.tut-cell.blank{color:var(--placeholder)}
 .tut-cell.hl{background:var(--cell-peer)}
 .tut-cell.target{background:var(--cell-sel);box-shadow:inset 0 0 0 2px var(--lav)}
 .tut-pad{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:13px}
@@ -1029,7 +1046,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 .tut-num:active{transform:translate(2px,2px);box-shadow:0 0 0}
 .tut-progress{
   text-align:center;font-family:var(--mono);font-size:10px;font-weight:800;
-  color:#8A8295;margin-top:11px;
+  color:var(--muted-2);margin-top:11px;
 }
 
 /* --- help modal --- */
@@ -1038,10 +1055,203 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 .help-head h2{font-size:18px}
 .help-sec{font-size:12.5px;font-weight:800;color:var(--lav-dark);margin:14px 0 6px}
 .help-list{display:flex;flex-direction:column;gap:5px}
-.help-list li{font-size:11.5px;line-height:1.45;color:#4E4859}
+.help-list li{font-size:11.5px;line-height:1.45;color:var(--muted)}
 .help-list li b{color:var(--ink)}
 .help-list.tools li{display:flex;gap:8px;align-items:baseline}
 .help-list.tools span{flex:0 0 82px;font-size:11px;font-weight:800;color:var(--ink);white-space:nowrap}
+
+/* ============================================================
+   v1.8 : night mode (🌙) — deep-navy retro palette
+   ============================================================ */
+body[data-dark="1"]{
+  color-scheme:dark;
+  --cream:#0F1320;
+  --cream-2:#1A2130;
+  --paper:#1C2333;
+  --ink:#EDE6D6;
+  --lav:#7FE3C3;
+  --lav-dark:#9BF0D4;
+  --lav-soft:#183A32;
+  --peach:#FFD166;
+  --peach-deep:#FFC145;
+  --peach-soft:#3A3320;
+  --coral:#FF9AA2;
+  --sky:#8ED1FC;
+  --green:#7ED9A7;
+  --line:#EDE6D6;
+  --shadow:3px 3px 0 #05070D;
+  --shadow-sm:2px 2px 0 #05070D;
+
+  --cell-bg:#1D2534;
+  --cell-given:#F3EDDD;
+  --cell-user:#8FEBD0;
+  --cell-peer:#232C3D;
+  --cell-same:#443A1E;
+  --cell-sel:#2A4D45;
+  --grid-line:#333D52;
+  --board-bg:#19202E;
+
+  --muted:#AEB7CA;
+  --muted-2:#939DB1;
+  --muted-3:#7E889C;
+  --placeholder:#5C6679;
+  --dash:#3B4560;
+  --surface-soft:#171E2B;
+  --note-ink:#A79BD6;
+  --note-ink-strong:#C3B8EE;
+}
+body[data-dark="1"]{
+  background-color:var(--cream);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(127,227,195,.16) 1px, transparent 0),
+    linear-gradient(180deg,#0F1320 0%, #141A2A 100%);
+  background-size:12px 12px, 100% 100%;
+}
+/* the bought board skins keep their hue, just lowered for the night */
+body[data-dark="1"][data-theme="sakura"]{
+  --cell-peer:#2A2130; --cell-same:#472737; --cell-sel:#58313F;
+  --cell-user:#FFA9BE; --lav-soft:#3A2230; --grid-line:#4A3444; --board-bg:#191520;
+}
+body[data-dark="1"][data-theme="mint"]{
+  --cell-peer:#172B27; --cell-same:#1E4A3B; --cell-sel:#27604F;
+  --cell-user:#7FE3C3; --lav-soft:#16332C; --grid-line:#2C4A41; --board-bg:#121E1C;
+}
+body[data-dark="1"][data-theme="mono"]{
+  --cell-peer:#2A2E3A; --cell-same:#4A3A18; --cell-sel:#3A4A7A;
+  --cell-given:#F3EDDD; --cell-user:#FFD166; --grid-line:#3A3F4E; --board-bg:#12161F;
+}
+
+/* surfaces that were hard-coded light */
+body[data-dark="1"] .banner.classic{background:linear-gradient(120deg,#1C2333 55%, #22304A 100%)}
+body[data-dark="1"] .banner.daily{background:linear-gradient(120deg,#1C2333 40%, #3A3320 100%)}
+body[data-dark="1"] .banner.shop{background:linear-gradient(120deg,#1C2333 50%, #33202A 100%)}
+body[data-dark="1"] .banner.inv{background:linear-gradient(120deg,#1C2333 45%, #1B2A3D 100%)}
+body[data-dark="1"] .banner.rest{background:linear-gradient(120deg,#1C2333 40%, #172C36 100%)}
+body[data-dark="1"] .guide,
+body[data-dark="1"] .rest-card.locked,
+body[data-dark="1"] .empty,
+body[data-dark="1"] .shop-empty,
+body[data-dark="1"] .practice-note,
+body[data-dark="1"] .ad-note{background:var(--surface-soft)}
+body[data-dark="1"] .gridart,
+body[data-dark="1"] .dchip,
+body[data-dark="1"] .pbadge{background:var(--paper)}
+body[data-dark="1"] .dchip.easy,
+body[data-dark="1"] .rec-tag.easy{background:#17352A}
+body[data-dark="1"] .dchip.normal,
+body[data-dark="1"] .rec-tag.normal{background:#16303F}
+body[data-dark="1"] .dchip.hard,
+body[data-dark="1"] .rec-tag.hard{background:#3A2A18}
+body[data-dark="1"] .dchip.master,
+body[data-dark="1"] .rec-tag.master{background:#2A2340}
+body[data-dark="1"] .pbadge.hint,
+body[data-dark="1"] .pbadge.energy,
+body[data-dark="1"] .hud-energy{background:#3A3320}
+body[data-dark="1"] .stage-bubble{background:var(--paper)}
+
+body[data-dark="1"] .pet-bubble,
+body[data-dark="1"] .tut-bubble{background:var(--paper)}
+body[data-dark="1"] .pet-bubble::after,
+body[data-dark="1"] .tut-bubble::before{background:var(--paper)}
+body[data-dark="1"] .tool.hint-empty,
+body[data-dark="1"] .tool-badge.zero{background:#33202A}
+body[data-dark="1"] .hud-energy.out,
+body[data-dark="1"] .pbadge.energy.out{background:#33202A;color:#FFB3C0}
+body[data-dark="1"] .btn.danger{background:#3A1A22;color:#FFB3C0}
+body[data-dark="1"] .tool.on,
+body[data-dark="1"] .btn.primary,
+body[data-dark="1"] .diff-go,
+body[data-dark="1"] .tag-eq,
+body[data-dark="1"] .tool-badge,
+body[data-dark="1"] .badge.cleared,
+body[data-dark="1"] .sun-art{color:#10160F}
+body[data-dark="1"] .switch-row input::after{background:#E8E2D4}
+body[data-dark="1"] .ad-card{background:var(--paper)}
+body[data-dark="1"] .ad-body{background:linear-gradient(120deg,#1C2333 40%, #3A3320 100%)}
+body[data-dark="1"] .ad-bar,
+body[data-dark="1"] .ad-note{background:var(--cream-2)}
+body[data-dark="1"] .elixir-preview{background:#17352A}
+body[data-dark="1"] .nick-input{box-shadow:inset 2px 2px 0 rgba(0,0,0,.35)}
+body[data-dark="1"] .modal{background:rgba(4,6,12,.64)}
+body[data-dark="1"] .toast{
+  background:#080C15;color:#F3EDDD;border:2px solid #4A5570;
+  box-shadow:3px 3px 0 rgba(0,0,0,.45);
+}
+body[data-dark="1"] .tabbar{box-shadow:0 -3px 0 rgba(0,0,0,.35)}
+body[data-dark="1"] .zzz i{text-shadow:1px 1px 0 #0B0F18}
+body[data-dark="1"] .bag-art,
+body[data-dark="1"] .rest-art{filter:drop-shadow(2px 2px 0 #05070D)}
+body[data-dark="1"] .badge{background:var(--ink);color:#101521}
+body[data-dark="1"] .grid{box-shadow:4px 4px 0 #05070D}
+
+/* ============================================================
+   v1.8 : landscape — board left, character/tools/numpad right
+   ============================================================ */
+@media (orientation:landscape) and (max-height:660px){
+  .app{max-width:900px;padding:6px 10px 6px}
+  .tabbar{max-width:900px;padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom))}
+  .tab span{font-size:15px}
+  .toast{bottom:auto;top:calc(6px + env(safe-area-inset-top))}
+
+  /* home: two banner columns instead of one long scroll */
+  #screen-home{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:start}
+  #screen-home .brandline{grid-column:1/3;margin:0 0 2px}
+  #screen-home .profile{grid-column:1/3;padding:10px}
+  #screen-home .avatar{width:52px;height:52px}
+  #screen-home .banner{margin-top:0;padding:11px 12px}
+  #screen-home .banner h2{font-size:14.5px}
+  #screen-home .resume{margin-top:0}
+  #screen-home .home-foot{grid-column:1/3;margin:6px 0 0}
+  #screen-home .gridart{width:52px;height:52px}
+  #screen-home .sun-art{width:48px;height:48px;font-size:21px}
+
+  /* game: one screen, no scrolling */
+  #screen-game{
+    display:grid;
+    grid-template-columns:calc(100dvh - 74px) minmax(0,1fr);
+    grid-template-rows:auto auto auto auto 1fr auto;
+    column-gap:12px;row-gap:4px;
+    height:calc(100dvh - 12px);
+    overflow:hidden;
+  }
+  #screen-game .game-top{grid-column:1/3;grid-row:1;margin:0}
+  #screen-game .board-wrap{
+    grid-column:1;grid-row:2/7;
+    display:flex;align-items:center;justify-content:center;
+    min-width:0;padding:0;
+  }
+  #screen-game .grid{
+    width:100%;
+    height:auto;aspect-ratio:1/1;
+    box-shadow:3px 3px 0 var(--ink);
+  }
+  #screen-game .game-stage{grid-column:2;grid-row:2;margin:0;min-height:0}
+  #screen-game .stage-char{width:46px;height:46px}
+  #screen-game .stage-bubble{font-size:10.5px;padding:4px 8px}
+  #screen-game .stage-fx{left:28px}
+  #screen-game .game-power{grid-column:2;grid-row:3;margin:0}
+  #screen-game .game-progress{grid-column:2;grid-row:4;margin:0}
+  #screen-game .toolbar{grid-column:2;grid-row:5;margin:0;align-self:end;gap:6px}
+  #screen-game .tool{padding:5px 2px;font-size:9px}
+  #screen-game .tool span{font-size:13px}
+  #screen-game .numpad{grid-column:2;grid-row:6;margin:0;gap:4px}
+  #screen-game .numbtn{padding:9px 0 7px;font-size:clamp(14px,3.2vw,19px)}
+  #screen-game .save-note{display:none}
+
+  /* dialogs stay inside the short viewport */
+  .modal{padding:8px}
+  .modal-card{max-height:calc(100dvh - 16px);padding:14px 16px}
+  .modal-card h2{font-size:18px}
+  .modal-actions{margin-top:10px}
+  .sheet-card{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  .tut-modal .modal-card{max-width:360px}
+  .tut-board{max-width:170px}
+  .tut-pad{gap:5px;margin-top:9px}
+  .tut-num{padding:6px 0;font-size:16px}
+  .onboard-top{margin-bottom:8px}
+  .onboard-mochi{width:52px;height:52px}
+  .help-sec{margin:10px 0 4px}
+}
 </style>
 </head>
 <body data-theme="classic">
@@ -1054,6 +1264,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       <span class="brand-text">RETRO SUDOKU ★</span>
       <span class="brand-pixels" aria-hidden="true"></span>
       <button class="bgm-btn" id="bgmBtn" aria-pressed="true">🎵 BGM ON</button>
+      <button class="dark-btn" id="darkBtn" type="button" aria-pressed="false" aria-label="야간 모드 켜기" title="야간 모드">🌙</button>
       <button class="help-btn" id="helpBtn" type="button" aria-label="스도쿠 도움말" title="스도쿠 도움말">❓</button>
     </div>
 
@@ -1134,7 +1345,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       <div class="banner-art bag-art" aria-hidden="true">🎒</div>
     </button>
 
-    <p class="home-foot">v1.7 · 첫 방문 닉네임 설정 · 모찌 30초 튜토리얼 · 상단 ❓ 도움말 · 캐릭터 계단(⚡4→12 · 힌트 1→4 · 별 +10~50%)</p>
+    <p class="home-foot">v1.8 · 무스포일러 입력 · 야간 모드 🌙 · 세로·가로 화면 · 상단 ❓ 도움말 · 캐릭터 계단(⚡4→12 · 힌트 1→4 · 별 +10~50%)</p>
   </section>
 
   <!-- ============ PLAY ============ -->
@@ -1152,7 +1363,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
         <li>메모 모드를 켜고 후보 숫자를 작게 적어 두세요.</li>
         <li>힌트는 캐릭터마다 판당 정해진 횟수만 쓸 수 있어요.</li>
         <li>힌트를 다 쓰면 광고(시뮬레이션)로 1회씩 충전해요.</li>
-        <li>오답 표시를 켜면 틀린 숫자가 빨갛게 보여요.</li>
+        <li>입력한 숫자가 맞는지 알려주지 않아요. 스스로 검토하고, 다 채운 뒤에 판정해요.</li>
         <li>진행 상황은 자동 저장돼 새로고침해도 이어져요.</li>
       </ul>
     </div>
@@ -1161,7 +1372,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   <!-- ============ RECORDS ============ -->
   <section class="screen hidden" id="screen-records">
     <h2 class="screen-title">기록 노트</h2>
-    <p class="screen-sub">클리어 기록과 오답 습관을 한눈에.</p>
+    <p class="screen-sub">클리어 기록과 플레이 습관을 한눈에.</p>
     <div class="stat-grid" id="recTotals"></div>
     <h3 class="sec-title">난이도별</h3>
     <div class="perdiff" id="recPerDiff"></div>
@@ -1175,10 +1386,13 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       <label class="switch-row">🎵 BGM
         <input type="checkbox" id="bgmToggle" checked>
       </label>
+      <label class="switch-row">🌙 야간 모드
+        <input type="checkbox" id="darkToggle">
+      </label>
       <button class="btn ghost small" id="nickEditBtn2">✏️ 닉네임 바꾸기</button>
       <button class="btn danger small" id="resetBtn">기록 초기화</button>
     </div>
-    <p class="home-foot">데이터는 이 기기 브라우저에만 저장돼요 (th.retro.sudoku.v1)</p>
+    <p class="home-foot">데이터는 이 기기 브라우저에만 저장돼요 (th.retro.sudoku.v1) · 야간 모드 설정도 함께 저장</p>
   </section>
 
   <!-- ============ SHOP (buy only) ============ -->
@@ -1225,6 +1439,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
         <b id="gameDiff">쉬움</b>
         <span id="gameTimer">00:00</span>
       </div>
+      <button class="dark-btn game-dark" id="darkBtnGame" type="button" aria-pressed="false" aria-label="야간 모드 켜기" title="야간 모드">🌙</button>
       <span class="hint-pill" id="gameHintPill">💡 1/1</span>
     </div>
     <div class="game-stage" id="gameStage">
@@ -1245,7 +1460,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       <button class="tool" id="btnUndo"><span>↩️</span>실행취소</button>
       <button class="tool" id="btnErase"><span>🧽</span>지우개</button>
       <button class="tool" id="btnHint"><span>💡</span>힌트<i class="tool-badge" id="hintCount">1</i></button>
-      <button class="tool" id="btnErrors"><span>👁️</span>오답</button>
+      <button class="tool" id="btnCheck"><span>🔍</span>검토</button>
     </div>
     <div class="numpad" id="numpad"></div>
     <p class="save-note">자동 저장 중 · 이어하기 지원</p>
@@ -1611,8 +1826,10 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       undoNone: '되돌릴 게 없다냥~',
       erase: '깨끗하게 지웠다냥!',
       eraseNone: '지울 게 없는데냥?',
-      errorsOn: '오답 체크 켜졌냥~',
-      errorsOff: '오답 체크 숨겼다냥!',
+      checkOk: '지금까지 넣은 숫자는 다 맞다냥!',
+      checkBad: '음… 정답과 다른 칸이 있대냥. 다시 살펴보자냥!',
+      checkEmpty: '아직 아무것도 안 넣었다냥~',
+      checkFull: '다 찼는데 아직 겹치는 숫자가 있대냥!',
       hint: '여기에 써줬냥!',
       touch: ['냥? 나 쓰다듬는 거야? 기분 좋다냥~', '머리 만져주면 더 잘 풀린다냥!', '냥냥, 간지러워~ 한 번 더 해달라냥.', '그 손길… 꽤 마음에 든다냥.'],
       shop: '나랑 같이 풀고 싶다냥? 별 모아서 데려가 달라냥~'
@@ -1626,8 +1843,10 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       undoNone: '되돌릴 게 없어~ 괜찮아!',
       erase: '싹 지웠어! 다시 해보자!',
       eraseNone: '지울 게 없네? 깨끗해!',
-      errorsOn: '오답 체크 켰어! 같이 살펴보자!',
-      errorsOff: '오답 체크 껐어! 눈으로만 보자!',
+      checkOk: '지금까지 넣은 숫자는 전부 맞아! 같이 힘내자!',
+      checkBad: '정답과 다른 칸이 있대. 같이 다시 살펴보자!',
+      checkEmpty: '아직 비어 있어! 하나씩 채워보자!',
+      checkFull: '다 채웠는데 겹치는 숫자가 있어! 같이 찾아보자!',
       hint: '여기! 내가 살짝 알려줄게!',
       touch: ['으앙, 깜짝이야! …근데 기분 좋아!', '나 쓰다듬어 주는 거 정말 좋아해!', '같이 있으면 힘이 불끈불끈!', '한 번 더! 헤헤.'],
       shop: '나도 너랑 같이 풀고 싶어! 별 조금만 더 모아서 데려가 줄래?'
@@ -1641,8 +1860,10 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       undoNone: '롤백 실패. 기록 없음.',
       erase: '데이터 소거 완료. 삐-!',
       eraseNone: '소거할 데이터 없음. 삐-',
-      errorsOn: '오답_감지 시스템 ON.',
-      errorsOff: '오답_감지 시스템 OFF.',
+      checkOk: '검토_결과: 입력값 정상. 삐빅!',
+      checkBad: '검토_결과: 불일치 감지. 재검토_권장. 삐-',
+      checkEmpty: '입력_데이터 없음. 삐-',
+      checkFull: '검토_결과: 중복 감지. 재검토_권장. 삐-',
       hint: '정답_데이터 전송 완료. 삐빅!',
       touch: ['삐빅! 애정_센서 반응 중.', '접촉 감지. 기분_좋음 출력!', '삐- 간지럽_니다.', '머리_두드림 확인. 최적_상태.'],
       shop: '구매_대기 중. 삐빅! 데려가 주면 가동_개시.'
@@ -1656,8 +1877,10 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       undoNone: '되돌릴 수가 없어. 아직 아무것도 안 했잖아.',
       erase: '깔끔하게 비웠어.',
       eraseNone: '비울 것도 없는데, 서두르지 마.',
-      errorsOn: '후후, 흐트러진 곳을 표시해 줄게.',
-      errorsOff: '이제 표시는 숨길게.',
+      checkOk: '후후, 지금까지는 흠잡을 곳이 없네.',
+      checkBad: '음, 정답과 어긋난 칸이 있군. 다시 봐.',
+      checkEmpty: '아직 아무것도 쓰지 않았잖아.',
+      checkFull: '다 찼군. 하지만 아직 겹치는 숫자가 있어.',
       hint: '이 칸, 내가 살짝 얹어줄게.',
       touch: ['후후, 내 머리가 그렇게 궁금해?', '살며시 만지는 건 허락할게.', '이런 애정 표현은… 나쁘지 않네.', '달빛보다 따뜻한 손이구나.'],
       shop: '나를 데려가려면 별을 좀 더 모아야 할 거야. 후후.'
@@ -1671,8 +1894,10 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       undoNone: '무엇을 되돌리겠느냐? 아무것도 없도다!',
       erase: '크하하, 싹 지워버려라!',
       eraseNone: '지울 것이 없다! 깨끗하구나!',
-      errorsOn: '짐의 눈이 틀린 곳을 지켜보마!',
-      errorsOff: '감시는 잠시 접어두겠다.',
+      checkOk: '크하하! 지금까지는 짐의 눈에도 흠이 없구나!',
+      checkBad: '어허, 정답과 다른 칸이 있도다! 다시 살펴보아라!',
+      checkEmpty: '짐이 볼 것이 아직 없구나!',
+      checkFull: '다 채웠으나 아직 겹치는 숫자가 있도다!',
       hint: '크하하, 짐이 직접 적어주마!',
       touch: ['크하하! 짐의 머리를 만지다니, 용감하구나!', '짐을 쓰다듬다니… 허락하마!', '오오, 그 손길 꽤 마음에 드는구나!', '다시 한 번 만져보아라! 크하하!'],
       shop: '크하하! 짐을 데려가려면 별을 더 모아 오라!'
@@ -1767,10 +1992,10 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
           daily: { clears: 0, best: null }
         },
         recent: [],
-        totals: { clears: 0, secs: 0, mistakes: 0, hints: 0 }
+        totals: { clears: 0, secs: 0, hints: 0 }
       },
       daily: { date: null, cleared: false },
-      settings: { sound: true, errors: true, bgm: true }
+      settings: { sound: true, bgm: true, dark: false }
     };
   }
 
@@ -1801,7 +2026,9 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     if (inc.settings) Object.assign(base.settings, inc.settings);
     if (typeof base.settings.bgm !== 'boolean') base.settings.bgm = true;
     if (typeof base.settings.sound !== 'boolean') base.settings.sound = true;
-    if (typeof base.settings.errors !== 'boolean') base.settings.errors = true;
+    /* v1.8: night mode is remembered per device, next to sound and BGM. */
+    if (typeof base.settings.dark !== 'boolean') base.settings.dark = false;
+    if ('errors' in base.settings) delete base.settings.errors;
     /* v2 → v3: elixir inventory + per-character stamina. Old saves get a full
        tank for every character, so nothing the player already had is lost. */
     if (inc.items && typeof inc.items === 'object') {
@@ -1838,7 +2065,6 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
         base.game.notes = Array.from({ length: 81 }, function () { return []; });
       }
       if (typeof base.game.elapsed !== 'number') base.game.elapsed = 0;
-      if (typeof base.game.mistakes !== 'number') base.game.mistakes = 0;
       if (typeof base.game.hints !== 'number') base.game.hints = 0;
       if (typeof base.game.sel !== 'number') base.game.sel = -1;
       if (typeof base.game.practice !== 'boolean') base.game.practice = false;
@@ -2326,6 +2552,37 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     document.body.setAttribute('data-theme', t);
   }
 
+  /* ---------------- night mode ---------------- */
+  /* One switch paints home, game, shop, bag, records, modals and speech
+     bubbles: the palette lives on body[data-dark="1"] and each bought board
+     skin keeps its hue in a lower key. The choice is saved with the rest of
+     the profile, so it is still on the next time the app opens. */
+  function paintDarkButton(btn, on) {
+    if (!btn) return;
+    btn.textContent = on ? '☀️' : '🌙';
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? '야간 모드 끄기' : '야간 모드 켜기');
+  }
+
+  function applyDark() {
+    var on = !!state.settings.dark;
+    document.body.setAttribute('data-dark', on ? '1' : '0');
+    paintDarkButton($('#darkBtn'), on);
+    paintDarkButton($('#darkBtnGame'), on);
+    var tg = $('#darkToggle');
+    if (tg) tg.checked = on;
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', on ? '#0F1320' : '#FFF8EE');
+  }
+
+  function toggleDark() {
+    state.settings.dark = !state.settings.dark;
+    save();
+    applyDark();
+    toast(state.settings.dark ? '야간 모드 켜짐 🌙' : '야간 모드 꺼짐 ☀️');
+  }
+
   /* ---------------- screens ---------------- */
   function showScreen(name) {
     $$('.screen').forEach(function (el) {
@@ -2699,12 +2956,13 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     var hours = Math.floor(t.secs / 3600);
     var mins = Math.floor((t.secs % 3600) / 60);
     var timeTxt = hours > 0 ? (hours + '시간 ' + mins + '분') : (mins + '분');
+    var avgTxt = t.clears > 0 ? formatTime(Math.round(t.secs / t.clears)) : '--:--';
     $('#recTotals').innerHTML =
       '<div class="stat"><b>' + t.clears + '</b><span>총 클리어</span></div>' +
       '<div class="stat"><b>' + state.profile.streak + '일</b><span>연속 클리어</span></div>' +
       '<div class="stat"><b>' + t.hints + '</b><span>사용한 힌트</span></div>' +
       '<div class="stat"><b>' + timeTxt + '</b><span>누적 플레이</span></div>' +
-      '<div class="stat"><b>' + t.mistakes + '</b><span>누적 오답</span></div>' +
+      '<div class="stat"><b>' + avgTxt + '</b><span>판당 평균 시간</span></div>' +
       '<div class="stat"><b>★ ' + state.profile.stars + '</b><span>보유 별 포인트</span></div>';
 
     var pd = '';
@@ -2739,13 +2997,15 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
         return '<li class="rec-row">' +
           '<span class="rec-tag ' + cls + '">' + tag + '</span>' +
           '<span class="rec-time">' + formatTime(r.secs) + '</span>' +
-          '<span class="rec-meta">' + when + ' · 오답 ' + r.mistakes + ' · 힌트 ' + r.hints + '</span>' +
+          '<span class="rec-meta">' + when + ' · 힌트 ' + r.hints + '</span>' +
           '<span class="rec-star">' + (r.stars ? '+' + r.stars + '★' : '—') + '</span>' +
           '</li>';
       }).join('');
     }
 
     $('#soundToggle').checked = !!state.settings.sound;
+    var darkToggle = $('#darkToggle');
+    if (darkToggle) darkToggle.checked = !!state.settings.dark;
     updateBgmUI();
   }
 
@@ -2776,7 +3036,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       return '<div class="item-preview pet"' + petAttr(charPreview, true) + '>' + avatarSVG(charPreview, key) + '</div>';
     }
     if (kind === 'aura') {
-      return '<div class="item-preview pet"' + petAttr(charPreview, true) + '><div class="avatar aura-' + key + '" style="width:100%;height:100%;border:0;border-radius:0;box-shadow:none;background:#FFF8EE">' +
+      return '<div class="item-preview pet"' + petAttr(charPreview, true) + '><div class="avatar aura-' + key + '" style="width:100%;height:100%;border:0;border-radius:0;box-shadow:none;background:var(--lav-soft)">' +
         avatarSVG(charPreview, state.equipped.acc) + '</div></div>';
     }
     var t = THEMES[key];
@@ -3034,7 +3294,8 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
         else if (r === sr || c === sc || boxOf(i) === sb) cls += ' peer';
         if (v && selVal && v === selVal) cls += ' same';
       }
-      if (v && !(g.given && g.given[i]) && state.settings.errors && v !== g.solution[i]) cls += ' err';
+      /* No verdict colour: a typed number always looks like any other typed
+         number, whether or not it matches the answer. */
       if (cls !== el.className) el.className = cls;
 
       var html;
@@ -3090,7 +3351,6 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     var g = state.game;
     if (!g) return;
     $('#btnNotes').classList.toggle('on', !!g.notesMode);
-    $('#btnErrors').classList.toggle('on', !!state.settings.errors);
     var left = hintLeft(g);
     var cnt = $('#hintCount');
     if (cnt) {
@@ -3133,8 +3393,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     if (!g) return;
     g.stack.push({
       board: g.board.slice(),
-      notes: g.notes.map(function (a) { return a.slice(); }),
-      mistakes: g.mistakes
+      notes: g.notes.map(function (a) { return a.slice(); })
     });
     if (g.stack.length > 40) g.stack.shift();
   }
@@ -3188,13 +3447,11 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     g.board[i] = v;
     g.notes[i] = [];
     sfxClick();
-    /* No verdict: the character never reacts to whether the entry was right.
-       A wrong entry only bumps the internal mistake counter — nothing is shown. */
-    if (v !== g.solution[i]) {
-      g.mistakes++;
-    } else {
-      clearPeerNotes(i, v);
-    }
+    /* Every digit goes in the same way: no red, no flash, no counter and no
+       sound tells the player whether it matches the answer. Placing v only
+       clears that digit from the notes of its row, column and box, which
+       follows from the move itself, not from a verdict. */
+    clearPeerNotes(i, v);
     save(); paintGrid(); updateNumpad(); updateToolbar();
     checkWin();
   }
@@ -3225,7 +3482,6 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     var s = g.stack.pop();
     g.board = s.board;
     g.notes = s.notes;
-    g.mistakes = s.mistakes;
     save(); paintGrid(); updateNumpad();
     stageSay(L.undo, '↩️', 'react-hint');
   }
@@ -3509,20 +3765,44 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     stageSay(g.notesMode ? L.notesOn : L.notesOff, '✏️', null);
   }
 
-  function toggleErrors() {
-    state.settings.errors = !state.settings.errors;
-    save(); paintGrid(); updateToolbar();
+  /* Manual review — the only place the game compares an entry with the answer,
+     and only because the player pressed the tool. It reports how many typed
+     cells differ; it never marks which cells, so nothing is spoiled on screen. */
+  function checkBoard() {
     var g = state.game;
-    if (!g) return;
+    if (!g || g.finished) return;
+    var filled = 0, wrong = 0;
+    for (var i = 0; i < 81; i++) {
+      if (!g.board[i] || (g.given && g.given[i])) continue;
+      filled++;
+      if (g.board[i] !== g.solution[i]) wrong++;
+    }
     var L = charLines(g.charKey);
-    stageSay(state.settings.errors ? L.errorsOn : L.errorsOff, '👁️', null);
+    if (!filled) {
+      toast('아직 넣은 숫자가 없어요');
+      stageSay(L.checkEmpty, '🔍', null);
+      return;
+    }
+    if (!wrong) {
+      toast('검토 결과 · 지금까지 넣은 ' + filled + '칸 모두 맞아요');
+      stageSay(L.checkOk, '🔍', 'react-hint');
+    } else {
+      toast('검토 결과 · 정답과 다른 칸이 ' + wrong + '개 있어요');
+      stageSay(L.checkBad, '🔍', null);
+    }
   }
 
   function checkWin() {
     var g = state.game;
     if (!g || g.finished) return;
     if (!isBoardComplete(g.board)) return;
-    if (!isSolved(g.board)) { toast('빈칸은 없지만 오답이 있어요'); return; }
+    if (!isSolved(g.board)) {
+      /* Full but not solved ⇒ some digit repeats in a line or box. Say only
+         that, so the player still has to find it. */
+      toast('가로·세로·박스에 겹치는 숫자가 있어요');
+      stageSay(charLines(g.charKey).checkFull, '🤔', null);
+      return;
+    }
     winGame();
   }
 
@@ -3559,12 +3839,11 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     var t = state.stats.totals;
     t.clears++;
     t.secs += g.elapsed;
-    t.mistakes += g.mistakes;
     t.hints += g.hints;
 
     state.stats.recent.unshift({
       t: Date.now(), key: key, diff: g.diff, daily: !!g.dailyDate,
-      secs: g.elapsed, mistakes: g.mistakes, hints: g.hints, stars: stars
+      secs: g.elapsed, hints: g.hints, stars: stars
     });
     state.stats.recent = state.stats.recent.slice(0, 20);
 
@@ -3591,7 +3870,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 
     pendingWin = {
       diff: g.diff, daily: !!g.dailyDate, secs: g.elapsed,
-      mistakes: g.mistakes, hints: g.hints, stars: stars, xp: xp,
+      hints: g.hints, stars: stars, xp: xp,
       baseStars: baseStars, bonusStars: bonusStars, bonusPct: bonusPct,
       charName: charOf(g.charKey).name,
       levelUp: state.profile.level > lvBefore
@@ -3606,7 +3885,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   function practiceWin(g) {
     pendingWin = {
       diff: g.diff, daily: !!g.dailyDate, secs: g.elapsed,
-      mistakes: g.mistakes, hints: g.hints, practice: true, stars: 0, xp: 0
+      hints: g.hints, practice: true, stars: 0, xp: 0
     };
     save();
     renderHome(); renderPlay();
@@ -3620,7 +3899,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     openModal('<div class="modal-card win practice">' +
       '<div class="win-emoji">🎈</div>' +
       '<h2>연습 완료!</h2>' +
-      '<p class="win-sub">' + nm + ' · ' + formatTime(info.secs) + ' · 오답 ' + info.mistakes + ' · 힌트 ' + info.hints + '</p>' +
+      '<p class="win-sub">' + nm + ' · ' + formatTime(info.secs) + ' · 힌트 ' + info.hints + '</p>' +
       '<div class="practice-note">연습 모드는 별·경험치 보상이 없어요.<br>체력이 회복되거나 엘릭서를 먹이면 보상 플레이를 할 수 있어요.</div>' +
       '<div class="modal-actions">' +
       '<button class="btn ghost" data-act="win-home">홈으로</button>' +
@@ -3633,7 +3912,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     var html = '<div class="modal-card win">' +
       '<div class="win-emoji">' + (info.stars > 0 ? '🎉' : '✅') + '</div>' +
       '<h2>' + (info.stars > 0 ? '클리어!' : '다시 클리어!') + '</h2>' +
-      '<p class="win-sub">' + nm + ' · ' + formatTime(info.secs) + ' · 오답 ' + info.mistakes + ' · 힌트 ' + info.hints + '</p>' +
+      '<p class="win-sub">' + nm + ' · ' + formatTime(info.secs) + ' · 힌트 ' + info.hints + '</p>' +
       '<div class="win-rewards">' +
       '<div class="reward"><span>★</span><b>+' + info.stars + '</b><i>별 포인트</i></div>' +
       '<div class="reward"><span>⚡</span><b>+' + info.xp + '</b><i>경험치</i></div>' +
@@ -3682,7 +3961,6 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       clears: [],
       sel: -1,
       notesMode: false,
-      mistakes: 0,
       hints: 0,
       hintBase: ch.hints,
       hintCharges: 0,
@@ -4067,7 +4345,13 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
         '<li><span>✏️ 메모</span>후보 숫자를 칸 구석에 작게 적어둬요</li>' +
         '<li><span>↩️ 실행취소</span>방금 한 수를 되돌려요</li>' +
         '<li><span>💡 힌트</span>캐릭터가 한 칸을 채워줘요 (판당 횟수 제한)</li>' +
-        '<li><span>👁️ 오답표시</span>정답과 다른 칸을 빨갛게 보여줘요 (끄면 숨겨요)</li>' +
+        '<li><span>🔍 검토</span>내가 누를 때만 정답과 다른 칸 수를 알려줘요</li>' +
+      '</ul>' +
+      '<p class="practice-note">숫자를 넣을 때는 맞고 틀림을 알려주지 않아요. 빈칸을 다 채우면 그때 완성인지 판정해요.</p>' +
+      '<h3 class="help-sec">🌙 화면</h3>' +
+      '<ul class="help-list">' +
+        '<li><b>야간 모드</b> 홈 위쪽 🌙 버튼이나 기록 → 설정에서 켜고 꺼요 (다음에 열어도 유지)</li>' +
+        '<li><b>가로 화면</b> 폰을 돌리면 보드는 왼쪽, 캐릭터·도구·숫자패드는 오른쪽에 놓여요</li>' +
       '</ul>' +
       '<h3 class="help-sec">⚡ 체력 · ★ 별 · 캐릭터</h3>' +
       '<ul class="help-list">' +
@@ -4196,7 +4480,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     $('#btnUndo').addEventListener('click', undo);
     $('#btnErase').addEventListener('click', eraseCell);
     $('#btnHint').addEventListener('click', useHint);
-    $('#btnErrors').addEventListener('click', toggleErrors);
+    $('#btnCheck').addEventListener('click', checkBoard);
 
     $('#soundToggle').addEventListener('change', function (e) {
       state.settings.sound = e.target.checked;
@@ -4215,6 +4499,12 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     if (bgmBtn) bgmBtn.addEventListener('click', toggleBgm);
     var bgmToggle = $('#bgmToggle');
     if (bgmToggle) bgmToggle.addEventListener('change', toggleBgm);
+    var darkBtn = $('#darkBtn');
+    if (darkBtn) darkBtn.addEventListener('click', toggleDark);
+    var darkBtnGame = $('#darkBtnGame');
+    if (darkBtnGame) darkBtnGame.addEventListener('click', toggleDark);
+    var darkToggle = $('#darkToggle');
+    if (darkToggle) darkToggle.addEventListener('change', toggleDark);
     var restCard = $('#restCard');
     if (restCard) restCard.addEventListener('click', function () { renderRest(); showScreen('rest'); });
     var restBack = $('#restBack');
@@ -4352,6 +4642,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       try { window.localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
       closeModal();
       applyTheme();
+      applyDark();
       save();
       renderHome(); renderPlay(); renderRecords(); renderShop(); renderInv(); renderRest();
       showScreen('home');
@@ -4394,6 +4685,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     ensureToday();
     syncEnergy();
     applyTheme();
+    applyDark();
     buildGrid();
     buildNumpad();
     bindEvents();
@@ -4414,8 +4706,10 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   /* Small read-only hook for on-device checks (no secrets, local only). */
   window.RetroSudoku = {
     version: 3,
-    appVersion: '1.7',
+    appVersion: '1.8',
     getState: function () { return state; },
+    isDark: function () { return !!state.settings.dark; },
+    setDark: function (on) { state.settings.dark = !!on; save(); applyDark(); },
     hpOf: hpOf,
     maxHp: maxHp,
     healHp: healHp,
