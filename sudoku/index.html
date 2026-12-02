@@ -924,6 +924,124 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
   .pet-bounce svg{animation:none !important}
   .pet-bubble.on{animation:none}
 }
+
+/* ============================================================
+   v1.7 : help button · nickname onboarding · Mochi tutorial
+   ============================================================ */
+.help-btn{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:11px;font-weight:800;line-height:1;
+  border:2px solid var(--ink);border-radius:999px;background:var(--lav-soft);
+  padding:4px 7px;box-shadow:1px 1px 0 var(--ink);color:var(--lav-dark);
+}
+.help-btn:active{transform:translate(1px,1px);box-shadow:0 0 0}
+.nick-edit{
+  flex:0 0 auto;font-size:10.5px;line-height:1;
+  border:2px solid var(--ink);border-radius:8px;background:var(--cream-2);
+  padding:3px 5px;box-shadow:1px 1px 0 var(--ink);
+}
+.nick-edit:active{transform:translate(1px,1px);box-shadow:0 0 0}
+.profile-top{justify-content:flex-start}
+.profile-top .streak{margin-left:auto}
+.profile-hello{font-size:10.5px;font-weight:700;color:#8A8295;margin-top:3px}
+
+.shake{animation:shakeX .42s ease}
+@keyframes shakeX{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-4px)}
+  50%{transform:translateX(4px)}
+  80%{transform:translateX(-2px)}
+}
+
+/* --- shared Mochi face + speech bubble --- */
+.tut-mochi{
+  position:relative;flex:0 0 auto;width:62px;height:62px;
+  border:2px solid var(--ink);border-radius:14px;background:var(--lav-soft);
+  box-shadow:2px 2px 0 var(--ink);overflow:hidden;
+}
+.tut-bubble{
+  position:relative;flex:1;min-width:0;
+  background:#fff;border:2px solid var(--ink);border-radius:12px;
+  box-shadow:2px 2px 0 var(--ink);padding:9px 11px;
+  font-size:12px;font-weight:700;line-height:1.45;color:var(--ink);
+  animation:bubblePop .3s ease;
+}
+.tut-bubble::before{
+  content:"";position:absolute;left:-7px;top:20px;width:10px;height:10px;
+  background:#fff;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  transform:rotate(45deg);
+}
+.tut-bubble.big{font-size:12.5px}
+.tut-bubble.shake{animation:shakeX .42s ease}
+
+/* --- onboarding --- */
+.onboard{padding:18px 16px 16px}
+.onboard-top{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.onboard-mochi{width:66px;height:66px}
+.nick-label{
+  display:block;font-family:var(--mono);font-size:10px;font-weight:800;
+  letter-spacing:.06em;color:#6E6779;margin-bottom:5px;
+}
+.nick-input{
+  width:100%;font-family:var(--sans);font-size:17px;font-weight:800;color:var(--ink);
+  background:var(--paper);border:2px solid var(--ink);border-radius:10px;
+  box-shadow:inset 2px 2px 0 rgba(45,42,50,.07);padding:11px 12px;text-align:center;
+}
+.nick-input::placeholder{color:#BDB6C8;font-weight:700}
+.nick-input:focus{outline:none;border-color:var(--lav);box-shadow:2px 2px 0 var(--lav-soft)}
+.nick-hint{font-size:10px;color:#8A8295;margin-top:6px;text-align:center}
+.onboard-sub{font-size:12px;font-weight:700;color:#5F5870;line-height:1.5;margin:2px 0 4px;text-align:center}
+.onboard-foot{font-size:10px;color:#9A93A8;text-align:center;margin-top:11px}
+.onboard .btn.wide,.tutorial .btn.wide,.help .btn.wide{margin-top:9px}
+
+/* --- tutorial --- */
+.tut-modal .modal-card{max-width:400px}
+.tut-head{display:flex;gap:11px;align-items:flex-start;margin-bottom:13px}
+.tut-face{width:56px;height:56px}
+.tut-board{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  width:100%;max-width:236px;margin:0 auto;
+  background:var(--board-bg);border:3px solid var(--ink);border-radius:10px;
+  overflow:hidden;box-shadow:2px 2px 0 rgba(45,42,50,.18);
+}
+.tut-cell{
+  display:flex;align-items:center;justify-content:center;
+  aspect-ratio:1/1;font-family:var(--mono);font-size:21px;font-weight:800;
+  background:var(--cell-bg);color:var(--cell-given);
+  border-right:1px solid var(--grid-line);border-bottom:1px solid var(--grid-line);
+  transition:background .15s ease;
+}
+.tut-cell.edge-r{border-right:2px solid var(--ink)}
+.tut-cell.edge-b{border-bottom:2px solid var(--ink)}
+.tut-cell:nth-child(4n){border-right:0}
+.tut-cell:nth-child(n+13){border-bottom:0}
+.tut-cell.filled{color:var(--cell-user);animation:cellPop .32s ease}
+@keyframes cellPop{0%{transform:scale(.5);opacity:.2}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.tut-cell.blank{color:#BDB6C8}
+.tut-cell.hl{background:var(--cell-peer)}
+.tut-cell.target{background:var(--cell-sel);box-shadow:inset 0 0 0 2px var(--lav)}
+.tut-pad{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:13px}
+.tut-num{
+  font-family:var(--mono);font-size:19px;font-weight:800;color:var(--lav-dark);
+  background:var(--paper);border:2px solid var(--ink);border-radius:10px;
+  box-shadow:2px 2px 0 var(--ink);padding:9px 0;
+}
+.tut-num:active{transform:translate(2px,2px);box-shadow:0 0 0}
+.tut-progress{
+  text-align:center;font-family:var(--mono);font-size:10px;font-weight:800;
+  color:#8A8295;margin-top:11px;
+}
+
+/* --- help modal --- */
+.help-head{display:flex;gap:11px;align-items:center;margin-bottom:6px}
+.help-mochi{width:48px;height:48px;border-radius:12px}
+.help-head h2{font-size:18px}
+.help-sec{font-size:12.5px;font-weight:800;color:var(--lav-dark);margin:14px 0 6px}
+.help-list{display:flex;flex-direction:column;gap:5px}
+.help-list li{font-size:11.5px;line-height:1.45;color:#4E4859}
+.help-list li b{color:var(--ink)}
+.help-list.tools li{display:flex;gap:8px;align-items:baseline}
+.help-list.tools span{flex:0 0 82px;font-size:11px;font-weight:800;color:var(--ink);white-space:nowrap}
 </style>
 </head>
 <body data-theme="classic">
@@ -936,15 +1054,18 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       <span class="brand-text">RETRO SUDOKU ★</span>
       <span class="brand-pixels" aria-hidden="true"></span>
       <button class="bgm-btn" id="bgmBtn" aria-pressed="true">🎵 BGM ON</button>
+      <button class="help-btn" id="helpBtn" type="button" aria-label="스도쿠 도움말" title="스도쿠 도움말">❓</button>
     </div>
 
     <header class="card profile">
       <button class="avatar aura-none" id="avatarBox" type="button" aria-label="캐릭터를 콕 찌르면 한마디 건네줘요"></button>
       <div class="profile-main">
         <div class="profile-top">
-          <h1 class="nick" id="hudNick">태훈</h1>
+          <h1 class="nick" id="hudNick">스도쿠러</h1>
+          <button class="nick-edit" id="nickEditBtn" type="button" aria-label="닉네임 바꾸기">✏️</button>
           <span class="streak" id="hudStreak">🔥 연속 0일</span>
         </div>
+        <p class="profile-hello" id="hudHello">스도쿠러님, 오늘도 한 판 어때요? 🐱</p>
         <div class="level-line">
           <span class="lv" id="hudLv">Lv.1</span>
           <span class="xp"><i id="hudXp"></i></span>
@@ -1013,7 +1134,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       <div class="banner-art bag-art" aria-hidden="true">🎒</div>
     </button>
 
-    <p class="home-foot">v1.6 · 캐릭터 계단(⚡4→12 · 힌트 1→4 · 별 +10~50%) · 악세서리 5종 공용 · 상점·가방 같은 순서 · 체력 휴식실</p>
+    <p class="home-foot">v1.7 · 첫 방문 닉네임 설정 · 모찌 30초 튜토리얼 · 상단 ❓ 도움말 · 캐릭터 계단(⚡4→12 · 힌트 1→4 · 별 +10~50%)</p>
   </section>
 
   <!-- ============ PLAY ============ -->
@@ -1054,6 +1175,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       <label class="switch-row">🎵 BGM
         <input type="checkbox" id="bgmToggle" checked>
       </label>
+      <button class="btn ghost small" id="nickEditBtn2">✏️ 닉네임 바꾸기</button>
       <button class="btn danger small" id="resetBtn">기록 초기화</button>
     </div>
     <p class="home-foot">데이터는 이 기기 브라우저에만 저장돼요 (th.retro.sudoku.v1)</p>
@@ -1365,6 +1487,82 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     return y + '-' + m + '-' + day;
   }
 
+  /* ---------- v1.7: nickname + Mochi practice board (pure, DOM-free) ---------- */
+  var NICK_MAX = 12;
+  var NICK_FALLBACK = '스도쿠러';
+
+  /* One place that decides what a nickname may look like: no control chars,
+     collapsed spaces, trimmed, at most 12 characters. Empty means "not set". */
+  function cleanNickname(raw) {
+    var s = String(raw === null || raw === undefined ? '' : raw)
+      .replace(/[\u0000-\u001F\u007F]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!s) return '';
+    return s.length > NICK_MAX ? s.slice(0, NICK_MAX) : s;
+  }
+
+  /* 4×4 practice board: 1~4 once per row, column and 2×2 box. */
+  var TUT_SOLUTION = [1, 2, 3, 4, 3, 4, 1, 2, 2, 1, 4, 3, 4, 3, 2, 1];
+  var TUT_BLANKS = [
+    { i: 2,  answer: 3 },
+    { i: 7,  answer: 2 },
+    { i: 12, answer: 4 }
+  ];
+
+  function tutCandidates(board, i) {
+    var r = (i / 4) | 0, c = i % 4;
+    var br = ((r / 2) | 0) * 2, bc = ((c / 2) | 0) * 2;
+    var m = 0, k, v;
+    for (k = 0; k < 4; k++) {
+      v = board[r * 4 + k]; if (v) m |= 1 << v;
+      v = board[k * 4 + c]; if (v) m |= 1 << v;
+      v = board[(br + ((k / 2) | 0)) * 4 + (bc + (k % 2))]; if (v) m |= 1 << v;
+    }
+    var out = [];
+    for (v = 1; v <= 4; v++) if (!((m >> v) & 1)) out.push(v);
+    return out;
+  }
+
+  function tutBoardValid(board) {
+    if (!board || board.length !== 16) return false;
+    var r, c, k, v, seen, br, bc;
+    for (r = 0; r < 4; r++) {
+      seen = 0;
+      for (c = 0; c < 4; c++) {
+        v = board[r * 4 + c];
+        if (!(v >= 1 && v <= 4) || ((seen >> v) & 1)) return false;
+        seen |= 1 << v;
+      }
+    }
+    for (c = 0; c < 4; c++) {
+      seen = 0;
+      for (r = 0; r < 4; r++) {
+        v = board[r * 4 + c];
+        if (!(v >= 1 && v <= 4) || ((seen >> v) & 1)) return false;
+        seen |= 1 << v;
+      }
+    }
+    for (br = 0; br < 2; br++) {
+      for (bc = 0; bc < 2; bc++) {
+        seen = 0;
+        for (k = 0; k < 4; k++) {
+          v = board[(br * 2 + ((k / 2) | 0)) * 4 + bc * 2 + (k % 2)];
+          if (!(v >= 1 && v <= 4) || ((seen >> v) & 1)) return false;
+          seen |= 1 << v;
+        }
+      }
+    }
+    return true;
+  }
+
+  /* Practice board with `filled` of the three blanks already answered. */
+  function tutorialBoard(filled) {
+    var b = TUT_SOLUTION.slice();
+    TUT_BLANKS.forEach(function (blank, n) { if (n >= filled) b[blank.i] = 0; });
+    return b;
+  }
+
   /* ===================== CORE END ===================== */
 
   var KEY = 'th.retro.sudoku.v1';
@@ -1546,7 +1744,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     return {
       v: 3,
       profile: {
-        nick: '태훈', level: 1, xp: 0, stars: 120,
+        nickname: '', nick: '', level: 1, xp: 0, stars: 120,
         streak: 0, lastClear: null, goal: 3,
         today: { date: null, count: 0 }
       },
@@ -1583,6 +1781,11 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       if (!inc.profile.today) base.profile.today = { date: null, count: 0 };
       else base.profile.today = Object.assign({ date: null, count: 0 }, inc.profile.today);
     }
+    /* v1.7: an old save has no nickname. Keep every star, character and record
+       exactly as it was and leave the nickname empty, so the welcome runs once. */
+    if (typeof base.profile.nickname !== 'string') base.profile.nickname = '';
+    base.profile.nickname = cleanNickname(base.profile.nickname);
+    if (base.profile.nickname) base.profile.nick = base.profile.nickname;
     if (inc.equipped) Object.assign(base.equipped, inc.equipped);
     if (inc.owned) Object.assign(base.owned, inc.owned);
     if (inc.stats) {
@@ -2376,7 +2579,9 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     ensureToday();
     syncEnergy();
 
-    $('#hudNick').textContent = p.nick;
+    $('#hudNick').textContent = nickOf();
+    var hello = $('#hudHello');
+    if (hello) hello.textContent = nickOf() + '님, 오늘도 한 판 어때요? 🐱';
     $('#hudLv').textContent = 'Lv.' + p.level;
     var need = levelNeed(p.level);
     var pct = Math.max(0, Math.min(100, Math.round((p.xp / need) * 100)));
@@ -3492,7 +3697,8 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     showScreen('game');
     renderGame();
     startTimer();
-    stageSay(pickIdleLine(charKey), practice ? '🎈' : '✨', null, 3000);
+    var greet = hasNickname() ? nickOf() + '님, ' : '';
+    stageSay(greet + charLines(charKey).start, practice ? '🎈' : '✨', null, 3000);
   }
 
   /* Soft stamina gate: a tired character never blocks the game. */
@@ -3631,6 +3837,248 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       '</div></div>', false);
   }
 
+  /* ---------------- v1.7: nickname · onboarding · tutorial · help ---------------- */
+  function nickOf() {
+    return cleanNickname(state && state.profile ? state.profile.nickname : '') || NICK_FALLBACK;
+  }
+
+  function hasNickname() {
+    return !!(state && state.profile && cleanNickname(state.profile.nickname));
+  }
+
+  function esc(s) {
+    return String(s === null || s === undefined ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  /* Mochi's face for onboarding, tutorial and help — same pixel cat as the game. */
+  function mochiArt(cls) {
+    return '<div class="tut-mochi ' + (cls || '') + '">' + liveAvatar('cat', state.equipped.acc) + '</div>';
+  }
+
+  var onboardEditing = false;
+
+  function onboardingHTML(step) {
+    var name = cleanNickname(state.profile.nickname);
+    if (step === 2) {
+      return '<div class="modal-card onboard">' +
+        '<div class="onboard-top">' + mochiArt('onboard-mochi') +
+          '<div class="tut-bubble big">' + esc(nickOf()) + '님!<br>모찌와 함께 레트로 스도쿠 세계로 떠나요~ ✨</div>' +
+        '</div>' +
+        '<p class="onboard-sub">모찌가 30초면 규칙을 다 알려줄게요.<br>어떻게 시작할까요?</p>' +
+        '<button class="btn primary wide" data-act="onboard-tutorial">1) 모찌랑 30초 튜토리얼 해보기</button>' +
+        '<button class="btn ghost wide" data-act="onboard-skip">2) 바로 시작하기</button>' +
+        '</div>';
+    }
+    return '<div class="modal-card onboard">' +
+      '<div class="onboard-top">' + mochiArt('onboard-mochi') +
+        '<div class="tut-bubble big">안녕! 나는 모찌야 🐱<br>같이 스도쿠 풀기 전에, 너를 뭐라고 부르면 될까?</div>' +
+      '</div>' +
+      '<label class="nick-label" for="nickInput">게임에서 부를 이름</label>' +
+      '<input id="nickInput" class="nick-input" type="text" maxlength="' + NICK_MAX + '" placeholder="' + NICK_FALLBACK + '"' +
+        ' value="' + esc(name) + '" autocomplete="off" spellcheck="false" enterkeyhint="done">' +
+      '<p class="nick-hint">최대 ' + NICK_MAX + '자 · ' +
+        (onboardEditing ? '지금 부르는 이름으로 바꿔요' : '나중에 프로필 ✏️로 바꿀 수 있어요') + '</p>' +
+      '<button class="btn primary wide" data-act="onboard-next">' + (onboardEditing ? '저장하기' : '시작하기') + '</button>' +
+      (onboardEditing
+        ? '<button class="btn ghost wide" data-act="close">취소</button>'
+        : '<p class="onboard-foot">🐱 이름은 이 기기 브라우저에만 저장돼요</p>') +
+      '</div>';
+  }
+
+  function openOnboarding(step, editing) {
+    onboardEditing = !!editing;
+    openModal(onboardingHTML(step || 1), false);
+    var inp = $('#nickInput');
+    if (inp) {
+      inp.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); submitNickname(); }
+      });
+      if (onboardEditing) inp.focus();
+    }
+  }
+
+  function submitNickname() {
+    var inp = $('#nickInput');
+    var name = cleanNickname(inp ? inp.value : '');
+    if (!name) {
+      if (inp) {
+        inp.classList.remove('shake');
+        void inp.offsetWidth;
+        inp.classList.add('shake');
+        inp.focus();
+      }
+      toast('이름을 한 글자 이상 적어줄래? 🐱');
+      return false;
+    }
+    state.profile.nickname = name;
+    state.profile.nick = name;
+    save();
+    renderHome();
+    if (onboardEditing) {
+      onboardEditing = false;
+      closeModal();
+      toast('좋아, 이제 ' + name + '님이라고 부를게 🐱');
+    } else {
+      openOnboarding(2);
+      beep(784, 0.1, 'square', 0.05);
+    }
+    return true;
+  }
+
+  /* First run, or right after a reset: no nickname yet means one welcome pass. */
+  function maybeShowOnboarding() {
+    if (hasNickname()) return false;
+    openOnboarding(1, false);
+    return true;
+  }
+
+  /* --- Mochi's 30-second practice: a 4×4 board with three blanks --- */
+  var tutorialActive = false;
+  var tutStage = 0;
+
+  function tutorialLines() {
+    return [
+      '안녕! 나는 모찌야 🐱 여긴 연습용 4×4 보드! 1~4만 쓰고, 가로·세로·2×2 네모에 같은 숫자가 겹치면 안 돼. 세 칸만 같이 채워보자냥!',
+      '가로줄을 봐! 1, 2, 4가 있으니까 빈칸엔 3이 들어가야 해!',
+      '이번엔 2×2 네모를 봐! 1, 3, 4가 있지? 빈칸엔 2가 들어가! 가로·세로에도 겹치면 안 된다냥!',
+      '마지막 칸! 세로줄에 1, 3, 2가 있으니 남은 숫자는 4야! 가로줄에도 3, 2, 1이 있어서 4가 딱 맞다냥!',
+      '짝짝짝! ' + nickOf() + '님, 세 칸 모두 채웠다냥! 이제 진짜 스도쿠도 무섭지 않아 🎉'
+    ];
+  }
+
+  function tutorialHTML() {
+    var stage = tutStage;
+    var filled = Math.max(0, Math.min(3, stage - 1));
+    var board = tutorialBoard(stage >= 4 ? 3 : filled);
+    var hlRow = -1, hlCol = -1, hlBox = -1, target = -1;
+    if (stage >= 1 && stage <= 3) {
+      target = TUT_BLANKS[stage - 1].i;
+      if (stage === 1) { hlRow = 0; hlBox = 1; }
+      if (stage === 2) { hlBox = 1; hlCol = 3; }
+      if (stage === 3) { hlRow = 3; hlCol = 0; }
+    }
+    var cells = '';
+    for (var i = 0; i < 16; i++) {
+      var r = (i / 4) | 0, c = i % 4, cls = ['tut-cell'];
+      if (c === 1) cls.push('edge-r');
+      if (r === 1) cls.push('edge-b');
+      var inBox = hlBox >= 0 && (((r / 2) | 0) * 2 + ((c / 2) | 0)) === hlBox;
+      if (hlRow === r || hlCol === c || inBox) cls.push('hl');
+      if (i === target) cls.push('target');
+      var v = board[i];
+      if (v) {
+        var filledBefore = false;
+        for (var n = 0; n < TUT_BLANKS.length; n++) {
+          if (TUT_BLANKS[n].i === i && n < filled) filledBefore = true;
+        }
+        cls.push(filledBefore ? 'filled' : 'given');
+        cells += '<div class="' + cls.join(' ') + '">' + v + '</div>';
+      } else {
+        cls.push('blank');
+        cells += '<div class="' + cls.join(' ') + '">' + (i === target ? '?' : '') + '</div>';
+      }
+    }
+    var pad = '';
+    if (stage >= 1 && stage <= 3) {
+      for (var d = 1; d <= 4; d++) pad += '<button class="tut-num" data-tut="' + d + '" type="button">' + d + '</button>';
+    }
+    var foot;
+    if (stage === 0) {
+      foot = '<button class="btn primary wide" data-act="tut-go">좋아, 시작!</button>' +
+        '<button class="btn ghost wide" data-act="tut-close">나중에 할래</button>';
+    } else if (stage <= 3) {
+      foot = '<p class="tut-progress">' + filled + ' / 3 칸 완료 · 틀려도 체력은 안 줄어요</p>' +
+        '<button class="btn ghost wide" data-act="tut-close">나가기</button>';
+    } else {
+      foot = '<button class="btn primary wide" data-act="tut-play">🧩 한 판 시작하기</button>' +
+        '<button class="btn ghost wide" data-act="tut-close">홈으로</button>';
+    }
+    return '<div class="modal-card tutorial">' +
+      '<div class="tut-head">' + mochiArt('tut-face') +
+        '<div class="tut-bubble" id="tutBubble">' + tutorialLines()[stage] + '</div>' +
+      '</div>' +
+      '<div class="tut-board' + (stage >= 1 && stage <= 3 ? ' playing' : '') + '" id="tutBoard">' + cells + '</div>' +
+      (pad ? '<div class="tut-pad" id="tutPad">' + pad + '</div>' : '') +
+      foot +
+      '</div>';
+  }
+
+  function paintTutorial() {
+    var root = $('#modalRoot');
+    root.innerHTML = '<div class="modal tut-modal in">' + tutorialHTML() + '</div>';
+    root.classList.remove('hidden');
+  }
+
+  function startTutorial() {
+    tutorialActive = true;
+    tutStage = 0;
+    paintTutorial();
+  }
+
+  function stopTutorial() {
+    tutorialActive = false;
+    closeModal();
+  }
+
+  /* A wrong tap never costs anything — Mochi just points at the line again. */
+  function tutorialTap(v) {
+    if (!tutorialActive || tutStage < 1 || tutStage > 3) return;
+    var blank = TUT_BLANKS[tutStage - 1];
+    if (v === blank.answer) {
+      tutStage++;
+      if (tutStage >= 4) chime(); else beep(1046, 0.09, 'square', 0.05);
+      paintTutorial();
+      return;
+    }
+    beep(320, 0.12, 'triangle', 0.035);
+    var bub = $('#tutBubble');
+    if (!bub) return;
+    bub.textContent = v + '은(는) 아니야! 강조된 줄을 다시 세어볼까? ' +
+      (tutStage === 1 ? '가로줄에 이미 있는 숫자를 빼면 하나만 남아!'
+                      : '가로·세로·2×2 네모를 모두 확인해 봐!');
+    bub.classList.remove('shake');
+    void bub.offsetWidth;
+    bub.classList.add('shake');
+    var mine = tutStage;
+    setTimeout(function () {
+      if (!tutorialActive || tutStage !== mine) return;
+      var b = $('#tutBubble');
+      if (b) { b.textContent = tutorialLines()[mine]; b.classList.remove('shake'); }
+    }, 2300);
+  }
+
+  function openHelp() {
+    openModal('<div class="modal-card help">' +
+      '<div class="help-head">' + mochiArt('help-mochi') +
+        '<div><h2>스도쿠 게임하는 법</h2>' +
+        '<p class="modal-sub">모찌가 30초면 알려줄게요 🐱</p></div>' +
+      '</div>' +
+      '<h3 class="help-sec">📏 기본 규칙 3가지</h3>' +
+      '<ul class="help-list">' +
+        '<li><b>가로줄</b> 한 줄에 1~9를 딱 한 번씩</li>' +
+        '<li><b>세로줄</b> 한 줄에 1~9를 딱 한 번씩</li>' +
+        '<li><b>3×3 박스</b> 굵은 칸 안에도 1~9를 딱 한 번씩</li>' +
+      '</ul>' +
+      '<h3 class="help-sec">🧰 도구 사용법</h3>' +
+      '<ul class="help-list tools">' +
+        '<li><span>✏️ 메모</span>후보 숫자를 칸 구석에 작게 적어둬요</li>' +
+        '<li><span>↩️ 실행취소</span>방금 한 수를 되돌려요</li>' +
+        '<li><span>💡 힌트</span>캐릭터가 한 칸을 채워줘요 (판당 횟수 제한)</li>' +
+        '<li><span>👁️ 오답표시</span>줄·박스에서 겹친 숫자를 빨갛게 보여줘요</li>' +
+      '</ul>' +
+      '<h3 class="help-sec">⚡ 체력 · ★ 별 · 캐릭터</h3>' +
+      '<ul class="help-list">' +
+        '<li><b>⚡ 체력</b> 새 판마다 1 소모 · 1시간마다 1 회복 · 휴식실·엘릭서·광고로도 충전</li>' +
+        '<li><b>★ 별</b> 클리어하면 난이도별로 획득 · 상점에서 캐릭터·꾸미기로 교환</li>' +
+        '<li><b>캐릭터 성장</b> 비쌀수록 체력·힌트·별 보너스가 커져요 (모찌 ⚡4 → 골드킹 ⚡12·힌트4·+50%)</li>' +
+      '</ul>' +
+      '<button class="btn primary wide" data-act="tutorial">🐱 모찌랑 튜토리얼 해보기</button>' +
+      '<div class="modal-actions"><button class="btn ghost" data-act="close">닫기</button></div>' +
+      '</div>', false);
+  }
+
   /* ---------------- shop actions ---------------- */
   function equip(kind, key) {
     var item = groupOf(kind)[key];
@@ -3755,6 +4203,12 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       if (state.settings.sound) beep(660, 0.08, 'square', 0.04);
     });
     $('#resetBtn').addEventListener('click', openReset);
+    var helpBtn = $('#helpBtn');
+    if (helpBtn) helpBtn.addEventListener('click', openHelp);
+    var nickEdit = $('#nickEditBtn');
+    if (nickEdit) nickEdit.addEventListener('click', function () { openOnboarding(1, true); });
+    var nickEdit2 = $('#nickEditBtn2');
+    if (nickEdit2) nickEdit2.addEventListener('click', function () { openOnboarding(1, true); });
 
     var bgmBtn = $('#bgmBtn');
     if (bgmBtn) bgmBtn.addEventListener('click', toggleBgm);
@@ -3780,11 +4234,16 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
         handleShopClick(shopBtn.getAttribute('data-shop'), shopBtn.getAttribute('data-key'));
         return;
       }
+      var tutBtn = e.target.closest('[data-tut]');
+      if (tutBtn) { tutorialTap(Number(tutBtn.getAttribute('data-tut'))); return; }
       var actBtn = e.target.closest('[data-act]');
       if (actBtn) handleAct(actBtn);
     });
 
     document.addEventListener('keydown', function (e) {
+      if (tutorialActive && e.key >= '1' && e.key <= '4') {
+        e.preventDefault(); tutorialTap(Number(e.key)); return;
+      }
       if ($('#screen-game').classList.contains('hidden') || !state.game) return;
       if (!document.getElementById('modalRoot').classList.contains('hidden')) return;
       if (e.metaKey || e.ctrlKey) {
@@ -3816,7 +4275,18 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
 
   function handleAct(btn) {
     var act = btn.getAttribute('data-act');
-    if (act === 'close') { closeModal(); return; }
+    if (act === 'close') { onboardEditing = false; closeModal(); return; }
+    if (act === 'onboard-next') { submitNickname(); return; }
+    if (act === 'onboard-tutorial') { closeModal(); startTutorial(); return; }
+    if (act === 'onboard-skip') {
+      closeModal(); renderHome();
+      toast('환영해요, ' + nickOf() + '님! 🐱');
+      return;
+    }
+    if (act === 'tutorial') { closeModal(); startTutorial(); return; }
+    if (act === 'tut-go') { tutStage = 1; paintTutorial(); return; }
+    if (act === 'tut-close') { stopTutorial(); renderHome(); return; }
+    if (act === 'tut-play') { stopTutorial(); renderPlay(); showScreen('play'); return; }
     if (act === 'ad-watch') { startAdSim('hint'); return; }
     if (act === 'hint-use') { closeModal(); useHint(); return; }
     if (act === 'buy-elixir') { openElixirBuy(); return; }
@@ -3885,6 +4355,7 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
       renderHome(); renderPlay(); renderRecords(); renderShop(); renderInv(); renderRest();
       showScreen('home');
       toast('모두 초기화했어요');
+      maybeShowOnboarding();
       return;
     }
     if (act === 'win-home') {
@@ -3935,13 +4406,14 @@ button.card:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
     showScreen('home');
     armAudioGesture();
     updateBgmUI();
+    maybeShowOnboarding();
     save();
   }
 
   /* Small read-only hook for on-device checks (no secrets, local only). */
   window.RetroSudoku = {
     version: 3,
-    appVersion: '1.6',
+    appVersion: '1.7',
     getState: function () { return state; },
     hpOf: hpOf,
     maxHp: maxHp,
